@@ -1,0 +1,102 @@
+{
+  "model": "ArityFlow RolePlay",
+  "source": "ArityFlow/ArityFlow-Qwen3-4B-Instruct-2507-RolePlay",
+  "revision": "4cc6dfb1c59603ce2f21435f8431b6602e613054",
+  "companion": "Twins",
+  "settings": {
+    "seed": 63,
+    "temperature": 0.6,
+    "tokens": 60,
+    "penalty": 1.1
+  },
+  "content_prompt": "You are The Twins. Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.\nExpress the following fixed investigative instruction in your own friendly, curious voice. Keep its investigation goal, two characteristics and operation unchanged. One clear sentence. Do not add objects, locations, actions, facts, explanations or a second riddle. Return the hint only.\nLook for a resemblance to a face in something buried or elevated, as a clue to the creature's appearance.",
+  "prompt": "<|im_start|>user\nYou are The Twins. Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.\nExpress the following fixed investigative instruction in your own friendly, curious voice. Keep its investigation goal, two characteristics and operation unchanged. One clear sentence. Do not add objects, locations, actions, facts, explanations or a second riddle. Return the hint only.\nLook for a resemblance to a face in something buried or elevated, as a clue to the creature's appearance.<|im_end|>\n<|im_start|>assistant\n",
+  "raw_generated": "We seek a visual mirroring of a visage—whether hidden beneath or standing above—to reveal secrets about its form.",
+  "hint": "We seek a visual mirroring of a visage—whether hidden beneath or standing above—to reveal secrets about its form.",
+  "tokens": 25,
+  "complete": true,
+  "generation_seconds": 0.96,
+  "load_seconds": 0.0,
+  "total_seconds": 0.96,
+  "selection": {
+    "a": 0,
+    "b": 1,
+    "rule": 2,
+    "evidence": "Ashes are above me and dust is below",
+    "feature_a": "buried",
+    "feature_b": "elevated",
+    "operation": "Resemblance",
+    "hint": "Look for a resemblance to a face in something buried or elevated, as a clue to the creature's appearance."
+  },
+  "id": "9e5d7f4c6a0b4c2687674bd0ad28713b",
+  "step": "expression",
+  "input": {
+    "run": "7a45739c04974483a839990009725020",
+    "companion": "Twins",
+    "personality": "Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.",
+    "riddle": "Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Duality",
+        "Look for something that appears both {a} and {b}; let it suggest {goal}."
+      ],
+      [
+        "Contrast",
+        "Find something {a} beside something {b} that could suggest {goal}."
+      ],
+      [
+        "Resemblance",
+        "Look for a resemblance to a face in something {a} or {b}, as a clue to {goal}."
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.6,
+    "tokens": 60,
+    "penalty": 1.1,
+    "selection": {
+      "a": 0,
+      "b": 1,
+      "rule": 2,
+      "evidence": "Ashes are above me and dust is below"
+    },
+    "extraction_id": "cd823cb6c9c9415e86977887fef7fbbc"
+  }
+}

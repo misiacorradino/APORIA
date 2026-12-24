@@ -1,0 +1,23 @@
+{
+  "mode": "creature",
+  "stage": 0,
+  "prompt": "Geography: Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.\n\nInitial photograph: Modern apartment building with glass balconies. \"Opening Soon\" sign on glass door. Red brick building in background. Red flowers in hanging basket. Reddish-brown ground. Green plants in foreground. Overcast sky.\n\nTraces of an unknown creature. Riddle:",
+  "generated": "Dogs in a cage, a broken window, night, forest, not human creatures, trees, sound of complicated music, old creatures, a marmot, a gold ring, and a peculiar smell, though貂!",
+  "raw_generated": "Dogs in a cage, a broken window, night, forest, not human creatures, trees, sound of complicated music, old creatures, a marmot, a gold ring, and a peculiar smell, though貂!",
+  "closure": "natural",
+  "generated_tokens": 45,
+  "generation_seconds": 3.02,
+  "load_seconds": 1.12,
+  "model": "lab_20261212-222810-758fb4",
+  "base": "Xylolabs/Qwen3-4B-Base-MLX-4bit",
+  "seed": 42,
+  "temperature": 0.9,
+  "tokens": 120,
+  "closure_allowance": 100,
+  "penalty": 1.0,
+  "memory": "full",
+  "geography": "Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.",
+  "initial": "Modern apartment building with glass balconies. \"Opening Soon\" sign on glass door. Red brick building in background. Red flowers in hanging basket. Reddish-brown ground. Green plants in foreground. Overcast sky.",
+  "history": [],
+  "trigger": "Traces of an unknown creature. Riddle:"
+}

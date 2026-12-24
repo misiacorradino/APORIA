@@ -1,0 +1,101 @@
+{
+  "model": "ArityFlow RolePlay",
+  "source": "ArityFlow/ArityFlow-Qwen3-4B-Instruct-2507-RolePlay",
+  "revision": "4cc6dfb1c59603ce2f21435f8431b6602e613054",
+  "companion": "Bird",
+  "settings": {
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1
+  },
+  "content_prompt": "Select exactly ONE fixed observable characteristic by its index, and invent ONE additional observable adjective or short adjective phrase grounded in the original riddle. The new phrase must not duplicate any item in the fixed vocabulary. It must fit grammatically after 'something' or 'appears', e.g. 'striped', 'covered in dust', 'shaped like a feather'. Avoid named objects, places, people, unavailable events, unsafe actions, or claims that something actually exists. Choose ONE numbered operation compatible with both characteristics and the investigation goal. Quote exact words from the riddle for each characteristic, even if interpreting them metaphorically. Use geography and earlier discoveries only to help select feasible clues, not as evidence for invented facts. Return only JSON: {\"fixed\":0,\"interpreted\":\"covered in dust\",\"rule\":0,\"fixed_evidence\":\"exact quote\",\"interpreted_evidence\":\"exact quote\",\"reverse\":false}. reverse=true places the interpreted characteristic first in the rule; false places the fixed characteristic first.\n\nCompanion: Bird\nCharacter: Notice perspectives, shapes, positions, relationships and overlooked details. Speak as an observant, playful bird.\nInvestigation goal: the creature's appearance\nRiddle: Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.\nGeography: A pedestrian square, brick buildings, a church, trees, a bench.\nFictional premise: \nEarlier discoveries: \n\nFixed vocabulary (indices):\n0: buried\n1: elevated\n2: light\n3: dark\n4: rough\n5: smooth\n6: still\n7: moving\n8: old\n9: new\n10: natural\n11: artificial\n12: solid\n13: transparent\n14: round\n15: angular\n16: large\n17: small\n18: hidden\n19: visible\n20: empty\n21: full\n22: dusty\n23: shiny\n24: human-like\n25: animal-like\n26: broken\n27: whole\n28: low\n29: high\n30: repeated\n31: singular\n\nOperations (indices):\n0: Perspective — Look for something that appears {a} from one safe viewpoint and {b} from another, as a clue to {goal}.\n1: Position — Observe something {a} in relation to something {b}; consider {goal}.\n2: Overlooked detail — Look for a small detail that seems {a} within something {b}, as a clue to {goal}.",
+  "prompt": "<|im_start|>user\nSelect exactly ONE fixed observable characteristic by its index, and invent ONE additional observable adjective or short adjective phrase grounded in the original riddle. The new phrase must not duplicate any item in the fixed vocabulary. It must fit grammatically after 'something' or 'appears', e.g. 'striped', 'covered in dust', 'shaped like a feather'. Avoid named objects, places, people, unavailable events, unsafe actions, or claims that something actually exists. Choose ONE numbered operation compatible with both characteristics and the investigation goal. Quote exact words from the riddle for each characteristic, even if interpreting them metaphorically. Use geography and earlier discoveries only to help select feasible clues, not as evidence for invented facts. Return only JSON: {\"fixed\":0,\"interpreted\":\"covered in dust\",\"rule\":0,\"fixed_evidence\":\"exact quote\",\"interpreted_evidence\":\"exact quote\",\"reverse\":false}. reverse=true places the interpreted characteristic first in the rule; false places the fixed characteristic first.\n\nCompanion: Bird\nCharacter: Notice perspectives, shapes, positions, relationships and overlooked details. Speak as an observant, playful bird.\nInvestigation goal: the creature's appearance\nRiddle: Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.\nGeography: A pedestrian square, brick buildings, a church, trees, a bench.\nFictional premise: \nEarlier discoveries: \n\nFixed vocabulary (indices):\n0: buried\n1: elevated\n2: light\n3: dark\n4: rough\n5: smooth\n6: still\n7: moving\n8: old\n9: new\n10: natural\n11: artificial\n12: solid\n13: transparent\n14: round\n15: angular\n16: large\n17: small\n18: hidden\n19: visible\n20: empty\n21: full\n22: dusty\n23: shiny\n24: human-like\n25: animal-like\n26: broken\n27: whole\n28: low\n29: high\n30: repeated\n31: singular\n\nOperations (indices):\n0: Perspective — Look for something that appears {a} from one safe viewpoint and {b} from another, as a clue to {goal}.\n1: Position — Observe something {a} in relation to something {b}; consider {goal}.\n2: Overlooked detail — Look for a small detail that seems {a} within something {b}, as a clue to {goal}.<|im_end|>\n<|im_start|>assistant\n",
+  "raw_generated": "```json\n{\n  \"fixed\":0,\n  \"interpreted\":\"covered in dust\",\n  \"rule\":1,\n  \"fixed_evidence\":\"buried\",\n  \"interpreted_evidence\":\"dust is below\",\n  \"reverse\":false\n}\n```",
+  "hint": "```json\n{\n  \"fixed\":0,\n  \"interpreted\":\"covered in dust\",\n  \"rule\":1,\n  \"fixed_evidence\":\"buried\",\n  \"interpreted_evidence\":\"dust is below\",\n  \"reverse\":false\n}\n```",
+  "tokens": 53,
+  "complete": false,
+  "generation_seconds": 2.4,
+  "load_seconds": 0.0,
+  "total_seconds": 2.4,
+  "selection": {
+    "fixed": 0,
+    "interpreted": "covered in dust",
+    "rule": 1,
+    "fixed_evidence": "buried",
+    "interpreted_evidence": "dust is below",
+    "reverse": false,
+    "feature_fixed": "buried",
+    "feature_interpreted": "covered in dust",
+    "feature_a": "buried",
+    "feature_b": "covered in dust",
+    "operation": "Position",
+    "hint": "Observe something buried in relation to something covered in dust; consider the creature's appearance."
+  },
+  "id": "fb1cdd2f649a46a99515082e889fc35a",
+  "step": "extraction",
+  "input": {
+    "run": "d12177ccce744a10bc2b11fe7b924f19",
+    "companion": "Bird",
+    "personality": "Notice perspectives, shapes, positions, relationships and overlooked details. Speak as an observant, playful bird.",
+    "riddle": "Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "premise": "",
+    "memory": "",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Perspective",
+        "Look for something that appears {a} from one safe viewpoint and {b} from another, as a clue to {goal}."
+      ],
+      [
+        "Position",
+        "Observe something {a} in relation to something {b}; consider {goal}."
+      ],
+      [
+        "Overlooked detail",
+        "Look for a small detail that seems {a} within something {b}, as a clue to {goal}."
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1
+  }
+}

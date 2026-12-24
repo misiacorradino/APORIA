@@ -1,0 +1,95 @@
+{
+  "model": "No model",
+  "selection": {
+    "fixed": 0,
+    "interpreted": "covered in dust",
+    "rule": 2,
+    "fixed_evidence": "buried",
+    "interpreted_evidence": "dust is below",
+    "reverse": false,
+    "feature_fixed": "buried",
+    "feature_interpreted": "covered in dust",
+    "feature_a": "buried",
+    "feature_b": "covered in dust",
+    "operation": "Resemblance",
+    "hint": "Look for a resemblance to a face in something buried or covered in dust, as a clue to the creature's appearance."
+  },
+  "hint": "Look for a resemblance to a face in something buried or covered in dust, as a clue to the creature's appearance.",
+  "generation_seconds": 0,
+  "id": "2b9ff1ecc95f4533834e3ac7733fd253",
+  "step": "rule",
+  "input": {
+    "run": "d12177ccce744a10bc2b11fe7b924f19",
+    "companion": "Twins",
+    "personality": "Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.",
+    "riddle": "Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "premise": "",
+    "memory": "",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Duality",
+        "Look for something that appears both {a} and {b}; let it suggest {goal}."
+      ],
+      [
+        "Contrast",
+        "Find something {a} beside something {b} that could suggest {goal}."
+      ],
+      [
+        "Resemblance",
+        "Look for a resemblance to a face in something {a} or {b}, as a clue to {goal}."
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1,
+    "selection": {
+      "fixed": 0,
+      "interpreted": "covered in dust",
+      "rule": 2,
+      "fixed_evidence": "buried",
+      "interpreted_evidence": "dust is below",
+      "reverse": false
+    },
+    "selection_origin": "manual or edited",
+    "extraction_id": null
+  }
+}

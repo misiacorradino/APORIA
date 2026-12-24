@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>a walk — hurricane 02</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <style>
+        @font-face {
+            font-family: "Andale Mono";
+            src: url("/static/fonts/Andale%20Mono.ttf") format("truetype");
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #9F6198;
+            color: white;
+            font-family: "Andale Mono", monospace;
+        }
+
+        main {
+            max-width: 1050px;
+            padding: 45px 24px;
+            margin: auto;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            font-size: clamp(44px, 8vw, 95px);
+            font-weight: normal;
+            letter-spacing: -0.07em;
+            margin: 30px 0 10px;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: normal;
+        }
+
+        p {
+            line-height: 1.65;
+        }
+
+        .small {
+            font-size: 12px;
+            opacity: 0.85;
+        }
+
+        .panel {
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 25px 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        input,
+        textarea,
+        select {
+            background: white;
+            color: #242424;
+            border: 0;
+            border-radius: 4px;
+            padding: 12px;
+            width: 100%;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        input[type="range"] {
+            padding: 0;
+            accent-color: white;
+        }
+
+        button {
+            background: white;
+            color: #65315f;
+            border: none;
+            border-radius: 4px;
+            padding: 13px 20px;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        #map {
+            height: 390px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        #model-input {
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        #output {
+            white-space: pre-wrap;
+            font-size: 17px;
+            line-height: 2.1;
+            overflow-wrap: anywhere;
+        }
+
+        .mode-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .mode-buttons button {
+            margin: 0;
+            border: 1px solid white;
+            background: transparent;
+            color: white;
+        }
+
+        .mode-buttons button.active {
+            background: white;
+            color: #65315f;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .experiment-nav a {
+            display: inline-block;
+            padding: 12px 18px;
+            border: 1px solid white;
+            border-radius: 4px;
+            color: white;
+            background: transparent;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+    </style>
+
+    <link rel="stylesheet" href="/static/navigation.css">
+    <script src="/static/navigation.js" defer></script>
+</head>
+
+<body>
+
+    <main>
+
+        <nav id="navigation" class="experiment-nav" aria-label="Experiments"></nav>
+
+
+
+        <p class="small">
+            EXPERIMENT 02 / HURRICANE
+        </p>
+
+        <h1>Hurricane</h1>
+
+        <p>
+            Geographical information becomes language.
+            Language becomes a possibility for movement.
+        </p>
+
+        <!-- LOCATION -->
+
+        <section class="panel">
+
+            <h2>01 / Establish the location</h2>
+
+            <label for="location">
+                City, address or geographical location
+            </label>
+
+            <input id="location" value="Eindhoven, Netherlands" placeholder="Enter a location">
+
+            <button id="find-location">
+                Find location
+            </button>
+
+            <p id="location-status" class="small"></p>
+
+            <div id="map"></div>
+
+            <p class="small">
+                No destination is required.
+            </p>
+
+            <div style="margin-top: 20px">
+
+                <label for="radius">
+                    Geographical search area (metres)
+                </label>
+
+                <input id="radius" type="number" min="50" max="2000" value="300">
+
+            </div>
+
+        </section>
+
+
+        <!-- WALKING PARAMETERS -->
+
+        <section class="panel">
+
+            <h2>02 / Establish the walk</h2>
+
+            <div class="grid">
+
+                <div>
+                    <label for="distance">
+                        Distance (metres)
+                    </label>
+
+                    <input id="distance" type="number" min="1" value="1200">
+                </div>
+
+                <div>
+                    <label for="duration">
+                        Duration (minutes)
+                    </label>
+
+                    <input id="duration" type="number" min="1" value="15">
+                </div>
+
+            </div>
+
+            <p class="small">
+                Distance and duration are linguistic
+                material, not a calculated route.
+            </p>
+
+        </section>
+
+
+        <!-- LINGUISTIC INPUT -->
+
+        <section class="panel">
+
+            <h2>03 / Linguistic input</h2>
+
+            <div class="mode-buttons">
+
+                <button class="active" data-opening="Directions.">
+                    Directions.
+                </button>
+
+                <button data-opening="Directions. 1.">
+                    Directions. 1.
+                </button>
+
+                <button data-opening="Directions. What if">
+                    Directions. What if
+                </button>
+
+            </div>
+
+            <label for="opening">
+                Linguistic fragment
+            </label>
+
+            <textarea id="opening">Directions.</textarea>
+
+            <h2>Generation parameters</h2>
+
+            <label for="temperature">
+                Temperature:
+                <span id="temperature-value">0.9</span>
+            </label>
+
+            <input id="temperature" type="range" min="0" max="2" step="0.1" value="0.9">
+
+            <div style="margin-top: 20px">
+
+                <label for="tokens">
+                    Maximum generated tokens
+                </label>
+
+                <input id="tokens" type="number" min="1" max="1000" value="200">
+
+            </div>
+
+            <p class="small">
+                Qwen3-4B-Base / Raw token continuation
+            </p>
+
+            <button id="generate">
+                Generate
+            </button>
+
+            <p id="generation-status" class="small"></p>
+
+        </section>
+
+
+        <!-- ACTUAL MODEL INPUT -->
+
+        <section id="input-section" class="panel" hidden>
+
+            <h2>04 / The machine receives</h2>
+
+            <div id="model-input"></div>
+
+        </section>
+
+
+        <!-- GENERATED LANGUAGE -->
+
+        <section id="output-section" class="panel" hidden>
+
+            <h2>05 / The machine speaks</h2>
+
+            <div id="output"></div>
+
+            <button id="copy-output">
+                Copy text
+            </button>
+
+            <p class="small">
+                Generated language is experimental
+                material, not verified navigation.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        const $ = id => document.getElementById(id);
+
+
+        // ==================================
+        // MAP
+        // ==================================
+
+        const map = L.map("map").setView(
+            [51.4416, 5.4697],
+            14
+        );
+
+        L.tileLayer(
+            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                maxZoom: 19,
+                attribution: "&copy; OpenStreetMap contributors"
+            }
+        ).addTo(map);
+
+        let marker = null;
+        let searchArea = null;
+        let currentPosition = null;
+
+
+        function updateMap(lat, lon) {
+
+            currentPosition = [lat, lon];
+
+            map.setView(currentPosition, 16);
+
+            if (marker) marker.remove();
+            if (searchArea) searchArea.remove();
+
+            marker = L.marker(currentPosition).addTo(map);
+
+            searchArea = L.circle(currentPosition, {
+                radius: Number($("radius").value),
+                color: "#9F6198",
+                fillColor: "#9F6198",
+                fillOpacity: 0.15
+            }).addTo(map);
+
+        }
+
+
+        $("radius").addEventListener("input", () => {
+
+            if (searchArea) {
+                searchArea.setRadius(
+                    Number($("radius").value)
+                );
+            }
+
+        });
+
+
+        // ==================================
+        // BACKEND CONNECTION
+        // ==================================
+
+        async function sendJSON(url, payload) {
+
+            const response = await fetch(url, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(payload)
+
+            });
+
+            const text = await response.text();
+
+            let data;
+
+            try {
+                data = JSON.parse(text);
+            } catch {
+                throw new Error(
+                    "Server returned HTTP " +
+                    response.status +
+                    " instead of JSON."
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || "Request failed."
+                );
+            }
+
+            return data;
+
+        }
+
+
+        async function findLocation(location) {
+
+            const result = await sendJSON(
+                "/api/hurricane02/location",
+                { location }
+            );
+
+            updateMap(result.lat, result.lon);
+
+            $("location-status").textContent =
+                result.lat + ", " + result.lon;
+
+            return result;
+
+        }
+
+
+        $("find-location").addEventListener(
+            "click", async () => {
+
+                $("find-location").disabled = true;
+
+                $("location-status").textContent =
+                    "Finding location...";
+
+                try {
+
+                    await findLocation(
+                        $("location").value.trim()
+                    );
+
+                } catch (error) {
+
+                    $("location-status").textContent =
+                        "Error: " + error.message;
+
+                } finally {
+
+                    $("find-location").disabled = false;
+
+                }
+
+            }
+        );
+
+
+        // ==================================
+        // LINGUISTIC MODES
+        // ==================================
+
+        const modeButtons = document.querySelectorAll(
+            "[data-opening]"
+        );
+
+        modeButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                modeButtons.forEach(b =>
+                    b.classList.remove("active")
+                );
+
+                button.classList.add("active");
+
+                $("opening").value =
+                    button.dataset.opening;
+
+            });
+
+        });
+
+
+        $("opening").addEventListener("input", () => {
+
+            modeButtons.forEach(button => {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.opening ===
+                    $("opening").value
+                );
+
+            });
+
+        });
+
+
+        $("temperature").addEventListener("input", () => {
+
+            $("temperature-value").textContent =
+                $("temperature").value;
+
+        });
+
+
+        // ==================================
+        // LANGUAGE GENERATION
+        // ==================================
+
+        $("generate").addEventListener(
+            "click", async () => {
+
+                const button = $("generate");
+
+                button.disabled = true;
+
+                $("generation-status").textContent =
+                    "Retrieving geographical information...";
+
+                try {
+
+                    const location =
+                        $("location").value.trim();
+
+                    const distance =
+                        Number($("distance").value);
+
+                    const duration =
+                        Number($("duration").value);
+
+                    const radius =
+                        Number($("radius").value);
+
+                    const temperature =
+                        Number($("temperature").value);
+
+                    const maxTokens =
+                        Number($("tokens").value);
+
+                    const opening =
+                        $("opening").value;
+
+                    if (!location) {
+                        throw new Error("Enter a location.");
+                    }
+
+                    if (distance <= 0 || duration <= 0) {
+                        throw new Error(
+                            "Enter a positive distance and duration."
+                        );
+                    }
+
+                    if (radius < 50 || radius > 2000) {
+                        throw new Error(
+                            "Radius must be between 50 and 2000."
+                        );
+                    }
+
+                    const linguisticInput =
+                        `${distance} metres. ` +
+                        `${duration} minutes. ` +
+                        opening;
+
+                    await findLocation(location);
+
+                    $("generation-status").textContent =
+                        "Retrieving streets and generating language...";
+
+                    const result = await sendJSON(
+                        "/api/hurricane02/generate",
+                        {
+                            location: location,
+                            linguistic_input: linguisticInput,
+                            radius_m: radius,
+                            temperature: temperature,
+                            max_tokens: maxTokens
+                        }
+                    );
+
+                    $("input-section").hidden = false;
+                    $("output-section").hidden = false;
+
+                    $("model-input").textContent =
+                        result.prompt;
+
+                    $("output").textContent =
+                        result.generated ||
+                        "(No text generated)";
+
+                    $("generation-status").textContent =
+                        "Generation complete.";
+
+                    localStorage.setItem(
+                        "hurricane02-result",
+                        JSON.stringify({
+                            prompt: result.prompt,
+                            generated: result.generated,
+                            position: currentPosition
+                        })
+                    );
+
+                    $("input-section").scrollIntoView({
+                        behavior: "smooth"
+                    });
+
+                } catch (error) {
+
+                    $("generation-status").textContent =
+                        "Error: " + error.message;
+
+                } finally {
+
+                    button.disabled = false;
+
+                }
+
+            }
+        );
+
+
+        $("copy-output").addEventListener(
+            "click", async () => {
+
+                try {
+
+                    await navigator.clipboard.writeText(
+                        $("output").textContent
+                    );
+
+                    $("copy-output").textContent = "Copied";
+
+                } catch {
+
+                    $("generation-status").textContent =
+                        "Could not copy the text.";
+
+                }
+
+            }
+        );
+        const savedResult = JSON.parse(
+            localStorage.getItem("hurricane02-result") || "null"
+        );
+
+        if (savedResult) {
+
+            $("input-section").hidden = false;
+            $("output-section").hidden = false;
+
+            $("model-input").textContent = savedResult.prompt;
+            $("output").textContent = savedResult.generated;
+
+            if (savedResult.position) {
+                updateMap(
+                    savedResult.position[0],
+                    savedResult.position[1]
+                );
+            }
+
+            $("generation-status").textContent =
+                "Previous generation restored.";
+        }
+    </script>
+    <script src="/static/storage.js"></script>
+</body>
+
+</html>

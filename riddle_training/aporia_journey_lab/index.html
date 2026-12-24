@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aporia / Journey laboratory</title>
+<style>
+:root{color-scheme:dark;--paper:#f3f0e7;--coral:#d36d73;--ink:#252525;--muted:#a5a69c}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.55 ui-monospace,"Andale Mono",monospace}main{max-width:1450px;margin:auto;padding:28px}h1{font-size:clamp(23px,4vw,36px);font-weight:400;letter-spacing:.08em;margin:12px 0}h2{font-size:18px;font-weight:400;margin:0 0 12px}h3{font-size:13px;font-weight:400;color:var(--coral);text-transform:uppercase}p{max-width:78ch}a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}input,textarea,select{background:#1d1d1d;border:1px solid #676761;padding:9px;width:100%;border-radius:0}textarea{resize:vertical;min-height:84px}button{background:none;border:1px solid var(--muted);padding:10px 12px;cursor:pointer}button.primary{background:var(--coral);color:#171717;border-color:var(--coral)}button:disabled{opacity:.42;cursor:default}button:hover:not(:disabled){border-color:var(--paper)}label{display:block;color:var(--muted);font-size:12px;margin:6px 0}section{border-top:1px solid #686863;margin-top:24px;padding-top:20px}.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.row>label{flex:1;min-width:110px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.panel{border:1px solid #686863;padding:15px;min-width:0}.output{white-space:pre-wrap;overflow-wrap:anywhere;min-height:116px;font-size:15px;background:#1d1d1d;padding:12px;margin:12px 0}.muted{color:var(--muted)}.coral{color:var(--coral)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}summary{cursor:pointer;text-decoration:underline}details{margin:12px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}#status{position:sticky;bottom:0;background:#171717;padding:12px;border-top:1px solid #777;white-space:pre-wrap;overflow-wrap:anywhere}.history{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.step{display:flex;gap:5px;margin:10px 0}.step span{flex:1;border-top:3px solid #777;padding:5px}.step .active{border-color:var(--coral);color:var(--coral)}.step .done{border-color:var(--paper)}@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:16px}}img{max-width:150px;max-height:120px;object-fit:contain;display:block;margin:8px 0}fieldset{border:0;padding:0;margin:0;min-width:0}.small{font-size:12px}
+</style></head>
+<body><main>
+<div class="top"><div><div class="coral">APORIA / RESEARCH</div><h1>Journey laboratory</h1></div><button id="restart">New comparison</button></div>
+<p>Compare three generative structures under the same conditions. Four simulated encounters, then a final artefact. No GPS, routing or game timer in this test.</p>
+<fieldset id="controls">
+<section><h2>01 / Shared conditions</h2>
+<div class="row"><label>Model<select id="model"></select></label><label>Seed<input id="seed" type="number" value="42" min="0"></label><label>Temperature<input id="temperature" type="number" value="0.9" min="0" max="2" step=".1"></label><label>Target tokens<input id="tokens" type="number" value="120" min="1" max="500"></label><label>Extra closing tokens<input id="closure" type="number" value="100" min="0" max="200"></label><label>Repetition penalty<input id="penalty" type="number" value="1" min="1" max="1.5" step=".05"></label><label>Encounter memory<select id="memory"><option value="full">All exchanges</option><option value="last">Last exchange</option><option value="none">None</option></select></label></div>
+<div class="row"><label>Starting photograph (optional)<input id="initialFile" type="file" accept="image/*"></label><button id="initialTranslate">Translate photograph</button></div><img id="initialPreview" hidden alt="Starting photograph"><label>Shared starting description — edit or enter directly<textarea id="initial" placeholder="Visible details from a starting photograph. Leave empty to test geography alone."></textarea></label>
+</section>
+<section><div class="top"><h2 id="stageTitle">02 / Encounter 1</h2><button class="primary" id="generateAll">Generate all three</button></div><div id="steps" class="step"></div>
+<label>Shared geographical context for this encounter<textarea id="geography" placeholder="Actual mapped objects, street names and spatial relationships."></textarea></label><p class="small muted">Illustrative test data is prefilled, not retrieved from a map. Replace it with observed or verified geographical information. All three modes receive the same territory text; the final artefact receives the four recorded territories.</p>
+<div id="sharedResponse"><div class="row"><label>Shared response photograph (optional)<input id="responseFile" type="file" accept="image/*"></label><button id="responseTranslate">Translate photograph</button></div><img id="responsePreview" hidden alt="Shared response photograph"><label>Shared simulated response<textarea id="sharedCaption" placeholder="Enter the same photographic translation for all three, or respond separately below."></textarea></label><button id="applyShared">Use in all three modes</button></div>
+<div id="cards" class="grid" style="margin-top:18px"></div>
+<div class="row" style="margin-top:20px"><button class="primary" id="next">Next encounter</button><button id="save">Save comparison to Mac</button><button id="download">Download JSON</button></div>
+</section>
+<section><h2>03 / Previous encounters</h2><div id="history" class="grid"></div></section>
+</fieldset></main><div id="status" role="status">Connecting to local laboratory…</div>
+<script>
+const $=id=>document.getElementById(id);
+const modes=['creature','mystery','collection'];
+const names={creature:'The creature',mystery:'The mystery',collection:'The collection'};
+const geoExamples=['Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.','Illustrative territory 2: a residential street, iron fencing, a small garden, paving stones.','Illustrative territory 3: a shopfront, a street corner, glass windows, a bicycle rack.','Illustrative territory 4: a park entrance, trees, a stone wall, a pedestrian path.'];
+let config,run,stage=0,busy=false,initialPhoto=null,responsePhoto=null,history=Object.fromEntries(modes.map(m=>[m,[]])),draft={},territories=[],attempts=[],rounds=[];
+let commonSettings=null, fixed=false;
+function fixSettings(){if(fixed)return;fixed=true;for(const id of ['model','seed','temperature','tokens','closure','penalty','memory','initial','initialFile','initialTranslate']) $(id).disabled=true;}
+function fixGeography(){ $('geography').readOnly=true; }
+function status(s){$('status').textContent=s}
+async function api(path,body){let r=await fetch('/api/'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail));return j}
+function lock(v){busy=v;$('controls').disabled=v;$('restart').disabled=v}
+function settings(){return {model:$('model').value,seed:+$('seed').value,temperature:+$('temperature').value,tokens:+$('tokens').value,closure:+$('closure').value,penalty:+$('penalty').value,memory:$('memory').value}}
+function request(mode){return {run,mode,stage,geography:$('geography').value,initial:$('initial').value,history:history[mode],trigger:$('trigger-'+mode).value,...settings()}}
+function record(){return {run,stage,settings:settings(),initial:$('initial').value,initial_photo:initialPhoto,territories,rounds,stage_geography:$('geography').value,history,draft:Object.fromEntries(modes.map(m=>[m,{...draft[m],trigger:$('trigger-'+m)?.value,response:$('response-'+m)?.value||'',notes:$('notes-'+m)?.value||''}])),attempts}}
+async function persist(){return api('save',record())}
+function make(tag,txt,cls){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
+function render(){
+ $('stageTitle').textContent=stage===4?'02 / Final artefacts':'02 / Encounter '+(stage+1);
+ $('steps').replaceChildren(...Array.from({length:5},(_,i)=>make('span',i===4?'Final':String(i+1),i===stage?'active':i<stage?'done':'')));
+ $('sharedResponse').hidden=stage===4;
+ $('geography').value=stage===4?territories.map((g,i)=>'Territory '+(i+1)+': '+g).join('\n'):geoExamples[stage];
+ $('geography').readOnly=stage===4;
+ $('sharedCaption').value='';$('responseFile').value='';$('responsePreview').hidden=true;responsePhoto=null;
+ $('next').textContent=stage===4?'Finish and save':'Next encounter';
+ $('cards').replaceChildren();$('history').replaceChildren();
+ for(const m of modes){
+  draft[m]={result:null};
+  let c=make('article',undefined,'panel');
+  c.innerHTML='<h2></h2><h3></h3><label>Editable linguistic trigger<textarea id="trigger-'+m+'"></textarea></label><div class="row"><button id="preview-'+m+'">Preview exact prompt</button><button id="gen-'+m+'">Generate</button></div><div id="out-'+m+'" class="output muted">No generation yet.</div><div id="meta-'+m+'" class="small muted"></div><details><summary>Exact model input / raw output</summary><pre id="prompt-'+m+'"></pre><pre id="raw-'+m+'"></pre></details><div id="respwrap-'+m+'"><label>Photographic interpretation<textarea id="response-'+m+'" placeholder="Describe the photograph you would take in response to this encounter."></textarea></label></div><label>Observation / evaluation<textarea id="notes-'+m+'" placeholder="Agency, continuity, absurdity, geography, exploration…"></textarea></label>';
+  c.querySelector('h2').textContent=names[m];c.querySelector('h3').textContent=config.stages[m][stage];$('cards').append(c);$('trigger-'+m).value=config.triggers[m][stage];$('respwrap-'+m).hidden=stage===4;
+  $('preview-'+m).onclick=()=>preview(m);$('gen-'+m).onclick=()=>perform([m]);
+  const h=make('article',undefined,'panel');h.append(make('h3',names[m]));
+  history[m].forEach((item,i)=>{let d=make('details');d.append(make('summary','Encounter '+(i+1)),make('div',item.generated+'\n\nRESPONSE: '+item.response+'\n\nNOTES: '+(item.notes||''),'history'));h.append(d)});$('history').append(h);
+ }
+}
+async function preview(m){try{let r=await api('preview',request(m));$('prompt-'+m).textContent=r.prompt;$('prompt-'+m).parentElement.open=true;status('Exact prompt prepared; no model generation yet.')}catch(e){status(e.message)}}
+async function perform(list){
+ if(busy)return;
+ // Keep each round comparable: once a mode has generated, shared conditions are fixed until next round.
+ let sig=JSON.stringify({...settings(),geography:$('geography').value,initial:$('initial').value});
+ if(commonSettings!==null&&commonSettings!==sig){status('Shared inputs changed after generation. Restore them or begin a new comparison.');return}
+ if(!list.some(m=>!draft[m].result)){status('All selected modes already have a result.');return}
+ lock(true);
+ try{
+  for(const m of list){
+   if(draft[m].result)continue;
+   status('Generating '+names[m]+' on your Mac…');
+   let r=await api('generate',request(m));attempts.push(r);commonSettings=sig;fixSettings();fixGeography();
+   $('prompt-'+m).textContent=r.prompt;$('raw-'+m).textContent=r.raw_generated;
+   $('out-'+m).textContent=r.generated||'No complete output. Retry this mode.';$('out-'+m).classList.remove('muted');
+   $('meta-'+m).textContent=r.generated_tokens+' tokens · '+r.generation_seconds+' s · closure: '+r.closure;
+   if(r.generated){draft[m].result=r;$('trigger-'+m).readOnly=true;}
+   await persist();
+  }status('Generation finished. Interpret or evaluate the results.');
+ }catch(e){status(e.message)}finally{lock(false)}
+}
+async function translate(file,target,preview,which){
+ if(busy||!file){status('Choose a photograph first.');return}
+ if(file.size>15e6){status('Choose a photograph below 15 MB.');return}
+ if(which==='initial'&&fixed){status('The starting photo must be fixed before generation.');return}
+ lock(true);try{
+ const image=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)});
+ $(preview).src=image;$(preview).hidden=false;
+ status('Translating the photograph with the existing vision model…');
+ let r=await api('photo',{run,image});$(target).value=r.caption;
+ if(which==='initial')initialPhoto=r;else responsePhoto=r;
+ await persist();status('Photograph translated. Review the description before using it.');
+ }catch(e){status(e.message)}finally{lock(false)}
+}
+$('initialTranslate').onclick=()=>translate($('initialFile').files[0],'initial','initialPreview','initial');
+$('responseTranslate').onclick=()=>translate($('responseFile').files[0],'sharedCaption','responsePreview','response');
+$('applyShared').onclick=()=>{for(const m of modes){if(!$('response-'+m).value||confirm('Replace the response for '+names[m]+'?'))$('response-'+m).value=$('sharedCaption').value}};
+$('generateAll').onclick=()=>perform(modes);
+$('next').onclick=async()=>{
+ if(busy)return;
+ if(modes.some(m=>!draft[m].result)){status('Generate a complete result for every mode first.');return}
+ if(stage<4&&modes.some(m=>!$('response-'+m).value.trim())){status('Enter a photographic interpretation for every mode first.');return}
+ lock(true);
+ try{
+  if(stage===4){await persist();status('Completed comparison saved. Download the JSON or start a new comparison.');return}
+  const entries=modes.map(m=>[m,{generated:draft[m].result.generated,response:$('response-'+m).value.trim(),notes:$('notes-'+m).value,prompt:draft[m].result.prompt,geography:draft[m].result.geography,photo:responsePhoto&&$('response-'+m).value.trim()===$('sharedCaption').value.trim()?responsePhoto:null}]);
+  await persist();territories.push(draft[modes[0]].result.geography);rounds.push({stage,geography:territories.at(-1),entries:Object.fromEntries(entries)});for(const [m,e] of entries)history[m].push(e);stage++;commonSettings=null;render();await persist();status('Next encounter ready.');
+ }catch(e){status(e.message)}finally{lock(false)}
+};
+$('save').onclick=async()=>{if(busy)return;lock(true);try{const r=await persist();status('Saved: '+r.path)}catch(e){status(e.message)}finally{lock(false)}};
+$('download').onclick=()=>{const blob=new Blob([JSON.stringify(record(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aporia-comparison-'+run+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('restart').onclick=async()=>{if(!confirm('Start a new comparison? Saved generations stay on your Mac.'))return;lock(true);try{await persist();location.reload()}catch(e){status(e.message)}finally{lock(false)}};
+(async()=>{lock(true);try{config=await api('config');run=(await api('new',{})).run;for(const m of config.models){let o=make('option',m);o.value=m;$('model').append(o)}let recommended='lab_20261212-222810-758fb4';if(config.models.includes(recommended))$('model').value=recommended;render();status(config.photo_available?'Ready. Enter shared context or translate a photograph.':'Ready. Photo worker not found; manual descriptions are available.')}catch(e){status(e.message)}finally{lock(false)}})();
+</script></body></html>

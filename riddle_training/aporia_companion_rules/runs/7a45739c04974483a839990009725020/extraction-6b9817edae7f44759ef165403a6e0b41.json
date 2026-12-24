@@ -1,0 +1,95 @@
+{
+  "model": "ArityFlow RolePlay",
+  "source": "ArityFlow/ArityFlow-Qwen3-4B-Instruct-2507-RolePlay",
+  "revision": "4cc6dfb1c59603ce2f21435f8431b6602e613054",
+  "companion": "Storyteller",
+  "settings": {
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1
+  },
+  "content_prompt": "Select two different observable characteristics and ONE investigative operation that best relate to the exact riddle and goal. Choose only the numbered options. Do not write a hint, assume a real object exists, or invent an incident. Return only a JSON object with integer fields a, b, rule and a short exact quote from the riddle in the string field evidence. Example format: {\"a\":0,\"b\":1,\"rule\":0,\"evidence\":\"exact words from riddle\"}\n\nCompanion: Storyteller\nCharacter: Notice traces, objects, inscriptions and possible connections to the unfolding fictional story. Speak as a curious teller of tales.\nInvestigation goal: the creature's appearance\nRiddle: Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.\nGeography: A pedestrian square, brick buildings, a church, trees, a bench.\n\nCharacteristics (indices):\n0: buried\n1: elevated\n2: light\n3: dark\n4: rough\n5: smooth\n6: still\n7: moving\n8: old\n9: new\n10: natural\n11: artificial\n12: solid\n13: transparent\n14: round\n15: angular\n16: large\n17: small\n18: hidden\n19: visible\n20: empty\n21: full\n22: dusty\n23: shiny\n24: human-like\n25: animal-like\n26: broken\n27: whole\n28: low\n29: high\n30: repeated\n31: singular\n\nOperations (indices):\n0: Trace — Look for something {a} that seems to have become {b}, as a clue to {goal}.\n1: Association — Find a possible connection between something {a} and something {b}; let it suggest {goal}.\n2: Imagined story — Look for something {a} that might once have been {b}; what could it tell you about {goal}?",
+  "prompt": "<|im_start|>user\nSelect two different observable characteristics and ONE investigative operation that best relate to the exact riddle and goal. Choose only the numbered options. Do not write a hint, assume a real object exists, or invent an incident. Return only a JSON object with integer fields a, b, rule and a short exact quote from the riddle in the string field evidence. Example format: {\"a\":0,\"b\":1,\"rule\":0,\"evidence\":\"exact words from riddle\"}\n\nCompanion: Storyteller\nCharacter: Notice traces, objects, inscriptions and possible connections to the unfolding fictional story. Speak as a curious teller of tales.\nInvestigation goal: the creature's appearance\nRiddle: Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.\nGeography: A pedestrian square, brick buildings, a church, trees, a bench.\n\nCharacteristics (indices):\n0: buried\n1: elevated\n2: light\n3: dark\n4: rough\n5: smooth\n6: still\n7: moving\n8: old\n9: new\n10: natural\n11: artificial\n12: solid\n13: transparent\n14: round\n15: angular\n16: large\n17: small\n18: hidden\n19: visible\n20: empty\n21: full\n22: dusty\n23: shiny\n24: human-like\n25: animal-like\n26: broken\n27: whole\n28: low\n29: high\n30: repeated\n31: singular\n\nOperations (indices):\n0: Trace — Look for something {a} that seems to have become {b}, as a clue to {goal}.\n1: Association — Find a possible connection between something {a} and something {b}; let it suggest {goal}.\n2: Imagined story — Look for something {a} that might once have been {b}; what could it tell you about {goal}?<|im_end|>\n<|im_start|>assistant\n",
+  "raw_generated": "{\"a\":0,\"b\":1,\"rule\":1,\"evidence\":\"Ashes are above me and dust is below\"}",
+  "hint": "{\"a\":0,\"b\":1,\"rule\":1,\"evidence\":\"Ashes are above me and dust is below\"}",
+  "tokens": 27,
+  "complete": false,
+  "generation_seconds": 1.29,
+  "load_seconds": 0.0,
+  "total_seconds": 1.29,
+  "selection": {
+    "a": 0,
+    "b": 1,
+    "rule": 1,
+    "evidence": "Ashes are above me and dust is below",
+    "feature_a": "buried",
+    "feature_b": "elevated",
+    "operation": "Association",
+    "hint": "Find a possible connection between something buried and something elevated; let it suggest the creature's appearance."
+  },
+  "id": "6b9817edae7f44759ef165403a6e0b41",
+  "step": "extraction",
+  "input": {
+    "run": "7a45739c04974483a839990009725020",
+    "companion": "Storyteller",
+    "personality": "Notice traces, objects, inscriptions and possible connections to the unfolding fictional story. Speak as a curious teller of tales.",
+    "riddle": "Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Trace",
+        "Look for something {a} that seems to have become {b}, as a clue to {goal}."
+      ],
+      [
+        "Association",
+        "Find a possible connection between something {a} and something {b}; let it suggest {goal}."
+      ],
+      [
+        "Imagined story",
+        "Look for something {a} that might once have been {b}; what could it tell you about {goal}?"
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1
+  }
+}

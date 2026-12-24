@@ -1,0 +1,111 @@
+{
+  "model": "ArityFlow RolePlay",
+  "source": "ArityFlow/ArityFlow-Qwen3-4B-Instruct-2507-RolePlay",
+  "revision": "4cc6dfb1c59603ce2f21435f8431b6602e613054",
+  "companion": "Twins",
+  "settings": {
+    "seed": 63,
+    "temperature": 0.6,
+    "tokens": 60,
+    "penalty": 1.1
+  },
+  "content_prompt": "You are The Twins. Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.\nExpress the following fixed investigative instruction in your own friendly, curious voice. Keep its investigation goal, two characteristics and operation unchanged. One clear sentence. Do not add objects, locations, actions, facts, explanations or a second riddle. Return the hint only.\nFind something buried beside something buried beneath the pavement that could suggest the creature's appearance.",
+  "prompt": "<|im_start|>user\nYou are The Twins. Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.\nExpress the following fixed investigative instruction in your own friendly, curious voice. Keep its investigation goal, two characteristics and operation unchanged. One clear sentence. Do not add objects, locations, actions, facts, explanations or a second riddle. Return the hint only.\nFind something buried beside something buried beneath the pavement that could suggest the creature's appearance.<|im_end|>\n<|im_start|>assistant\n",
+  "raw_generated": "We seek to uncover clues revealing the creature's form, hidden just below and below the surface.",
+  "hint": "We seek to uncover clues revealing the creature's form, hidden just below and below the surface.",
+  "tokens": 20,
+  "complete": true,
+  "generation_seconds": 0.95,
+  "load_seconds": 0.0,
+  "total_seconds": 0.95,
+  "selection": {
+    "fixed": 0,
+    "interpreted": "buried beneath the pavement",
+    "rule": 1,
+    "fixed_evidence": "The earth, that’s the beast we found, And three upon it stood;",
+    "interpreted_evidence": "We eight strange persons saw— What was this, too, or what?",
+    "reverse": false,
+    "feature_fixed": "buried",
+    "feature_interpreted": "buried beneath the pavement",
+    "feature_a": "buried",
+    "feature_b": "buried beneath the pavement",
+    "operation": "Contrast",
+    "hint": "Find something buried beside something buried beneath the pavement that could suggest the creature's appearance."
+  },
+  "id": "1b02d9d8524542608419d0e0e1b66b78",
+  "step": "expression",
+  "input": {
+    "run": "9d0934dce75a40738f6c0758aa8148f5",
+    "companion": "Twins",
+    "personality": "Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.",
+    "riddle": "The earth, that’s the beast we found,\nAnd three upon it stood;\nWe eight strange persons saw—\nWhat was this, too, or what?",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "premise": "",
+    "memory": "",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Duality",
+        "Look for something that appears both {a} and {b}; let it suggest {goal}."
+      ],
+      [
+        "Contrast",
+        "Find something {a} beside something {b} that could suggest {goal}."
+      ],
+      [
+        "Resemblance",
+        "Look for a resemblance to a face in something {a} or {b}, as a clue to {goal}."
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.6,
+    "tokens": 60,
+    "penalty": 1.1,
+    "selection": {
+      "fixed": 0,
+      "interpreted": "buried beneath the pavement",
+      "rule": 1,
+      "fixed_evidence": "The earth, that’s the beast we found, And three upon it stood;",
+      "interpreted_evidence": "We eight strange persons saw— What was this, too, or what?",
+      "reverse": false
+    },
+    "selection_origin": "model",
+    "extraction_id": "51824bc35cdd4ef093195a83c7389203"
+  }
+}

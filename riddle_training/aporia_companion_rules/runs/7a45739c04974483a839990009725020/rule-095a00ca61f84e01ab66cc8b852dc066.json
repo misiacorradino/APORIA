@@ -1,0 +1,86 @@
+{
+  "model": "No model",
+  "selection": {
+    "a": 0,
+    "b": 1,
+    "rule": 1,
+    "evidence": "Ashes are above me and dust is below",
+    "feature_a": "buried",
+    "feature_b": "elevated",
+    "operation": "Association",
+    "hint": "Find a possible connection between something buried and something elevated; let it suggest the creature's appearance."
+  },
+  "hint": "Find a possible connection between something buried and something elevated; let it suggest the creature's appearance.",
+  "generation_seconds": 0,
+  "id": "095a00ca61f84e01ab66cc8b852dc066",
+  "step": "rule",
+  "input": {
+    "run": "7a45739c04974483a839990009725020",
+    "companion": "Storyteller",
+    "personality": "Notice traces, objects, inscriptions and possible connections to the unfolding fictional story. Speak as a curious teller of tales.",
+    "riddle": "Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Trace",
+        "Look for something {a} that seems to have become {b}, as a clue to {goal}."
+      ],
+      [
+        "Association",
+        "Find a possible connection between something {a} and something {b}; let it suggest {goal}."
+      ],
+      [
+        "Imagined story",
+        "Look for something {a} that might once have been {b}; what could it tell you about {goal}?"
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1,
+    "selection": {
+      "a": 0,
+      "b": 1,
+      "rule": 1,
+      "evidence": "Ashes are above me and dust is below"
+    },
+    "extraction_id": "6b9817edae7f44759ef165403a6e0b41"
+  }
+}

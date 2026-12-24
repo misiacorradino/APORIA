@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aporia / Companion interpretations</title><style>
+:root{color-scheme:dark;--paper:#f3f0e7;--coral:#d36d73;--ink:#252525;--muted:#a5a69c}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.6 ui-monospace,"Andale Mono",monospace}main{max-width:1180px;margin:auto;padding:28px}h1{font-size:clamp(24px,4vw,36px);font-weight:400;letter-spacing:.07em;margin:8px 0}h2{font-size:19px;font-weight:400}h3{font-size:14px;font-weight:400;color:var(--coral)}p{max-width:76ch}.muted,label{color:var(--muted)}label{display:block;font-size:12px;margin:8px 0}input,textarea,select,button{font:inherit;color:inherit}input,textarea,select{width:100%;background:#1d1d1d;border:1px solid #686863;border-radius:0;padding:9px}textarea{min-height:84px;resize:vertical}button{background:none;border:1px solid var(--muted);padding:10px 14px;cursor:pointer}button:disabled,fieldset:disabled{opacity:.55}button.primary{background:var(--coral);border-color:var(--coral);color:#171717;font-weight:bold}section{border-top:1px solid #686863;padding-top:16px;margin-top:24px}.row{display:flex;gap:14px;align-items:end;flex-wrap:wrap}.row>label{flex:1;min-width:120px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{border:1px solid #686863;padding:15px;min-width:0}.output{font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:110px;padding:12px;background:#1d1d1d}.accent{color:var(--coral)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}summary{cursor:pointer;text-decoration:underline}details{margin:10px 0}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}fieldset{border:0;padding:0;margin:0;min-width:0}#status{position:sticky;bottom:0;background:#171717;border-top:1px solid #777;padding:12px;white-space:pre-wrap} .small{font-size:12px}@media(max-width:720px){main{padding:16px}.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="accent">APORIA / RESEARCH</div><h1>Companion laboratory / Rules</h1>
+<p class="muted">Test linguistic extraction, authored investigative rules and optional character expression separately. The original riddle remains untouched.</p>
+<fieldset id="controls">
+<section><h2>01 / Encounter</h2>
+<label>Original riddle<textarea id="riddle">Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.</textarea></label>
+<div class="row"><label>Investigation stage<select id="stage"></select></label><label>Goal (editable)<input id="goal"></label></div>
+<label>Geography (optional, illustrative)<textarea id="geography">A pedestrian square, brick buildings, a church, trees, a bench.</textarea></label>
+<label>Companion<select id="companion"></select></label>
+<label>Character / method (editable)<textarea id="personality"></textarea></label>
+</section>
+<section><h2>02 / Vocabulary and operations</h2><p class="muted small">These are provisional, editable design rules. The model can only select from this vocabulary and these operations. No specific real-world object is required.</p>
+<details><summary>Edit vocabulary and rule templates</summary>
+<label>Observable characteristics (comma-separated adjectives or adjective phrases)<textarea id="features"></textarea></label>
+<label>Operations (one per line: Name | template with {a}, {b}, {goal})<textarea id="rules" style="min-height:180px"></textarea></label>
+<button id="apply">Apply vocabulary and operations</button></details>
+<div class="row"><label>Model<select id="model"></select></label><label>Seed<input id="seed" type="number" value="63" min="0" max="4294967295"></label><label>Extraction temperature<input id="temperature" type="number" value=".4" step=".1" min="0" max="2"></label><label>Extraction max tokens<input id="tokens" type="number" value="120" min="1" max="300"></label></div>
+<button id="extract" class="primary">Extract characteristics with model</button>
+<p class="muted small">Or skip the model and make your own selection below. An invalid model response is shown, never silently replaced.</p>
+<details id="extractDetails" hidden><summary>Exact extraction input / raw output</summary><pre id="extractPrompt"></pre><pre id="extractRaw"></pre></details>
+<div id="validation" class="accent"></div>
+</section>
+<section><h2>03 / Select and construct</h2><div class="row"><label>Characteristic A<select id="a"></select></label><label>Characteristic B<select id="b"></select></label><label>Operation<select id="operation"></select></label></div>
+<label>Words from the riddle informing this selection (optional for manual selection)<input id="evidence"></label>
+<p class="muted small">The extraction fills these fields if valid. You can revise them. The rule uses your current selection, not the original unchecked model output.</p>
+<button id="rule" class="primary">Construct rule-based hint</button>
+<div id="ruleOutput" class="output">No hint constructed yet.</div>
+</section>
+<section><h2>04 / Optional character expression</h2>
+<p class="muted small">Ask the chosen model to express the same fixed hint in character. It must not change the search operation. Compare its text with the deterministic rule above.</p>
+<div class="row"><label>Expression temperature<input id="voiceTemp" type="number" value=".6" step=".1" min="0" max="2"></label><label>Expression tokens<input id="voiceTokens" type="number" value="60" min="1" max="300"></label></div>
+<button id="express">Express as companion</button>
+<div id="voiceOutput" class="output">Optional — skip this step to use the rule directly.</div>
+<details id="voiceDetails" hidden><summary>Exact expression input / raw output</summary><pre id="voicePrompt"></pre><pre id="voiceRaw"></pre></details>
+</section>
+<section><h2>05 / Test archive</h2><p class="muted small">Every extraction, rule and expression is archived separately. Compare the same input across models, rules and companions.</p><div id="archive"></div><label>Observations<textarea id="notes" placeholder="Useful? Clear? Distinctive character? Does it preserve interpretation?"></textarea></label><div class="row"><button id="save">Save to Mac</button><button id="download">Download JSON</button></div></section>
+</fieldset></main><div id="status" role="status">Connecting…</div>
+<script>
+const $=id=>document.getElementById(id);
+let run,cfg,rulesCfg,busy=false,records=[],fs=[],rs=[],lastExtraction=null,lastRule=null;
+function status(s){$('status').textContent=s}
+function lock(v){busy=v;$('controls').disabled=v}
+function node(tag,text){let n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n}
+async function api(path,body){let r=await fetch('/api/'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail));return j}
+function select(id,items){$(id).replaceChildren(...items.map(([v,t])=>{let o=node('option',t);o.value=v;return o}))}
+function apply(){
+ const f=$('features').value.split(',').map(x=>x.trim()).filter(Boolean);
+ const r=$('rules').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split('|').map(y=>y.trim()));
+ if(f.length<2||new Set(f).size!==f.length||f.some(x=>!(/^[a-zA-Z][a-zA-Z -]*$/).test(x)||x.length>50)||!r.length||r.some(x=>x.length!==2||!x[0]||!x[1]||!['{a}','{b}','{goal}'].every(k=>x[1].includes(k))))throw Error('Use unique adjective phrases and Name | template rules containing all three placeholders.');
+ fs=f;rs=r;
+ for(const id of ['a','b'])select(id,fs.map((x,i)=>[i,x]));
+ $('b').value='1';select('operation',rs.map((x,i)=>[i,x[0]]));$('evidence').value='';lastExtraction=null;lastRule=null;
+ $('ruleOutput').textContent='No hint constructed for this selection yet.';$('voiceOutput').textContent='Optional — skip to use the rule directly.';
+ $('validation').textContent='';$('extractDetails').hidden=true;$('voiceDetails').hidden=true;
+}
+function character(){let c=$('companion').value;$('personality').value=cfg.companions[c];$('rules').value=rulesCfg.rules[c].map(r=>r.join(' | ')).join('\n');apply()}
+function base(){return {run,companion:$('companion').value,personality:$('personality').value,riddle:$('riddle').value,geography:$('geography').value,stage:$('stage').value,goal:$('goal').value,features:fs.slice(),rules:rs.map(x=>x.slice()),model:$('model').value,seed:+$('seed').value,temperature:+$('temperature').value,tokens:+$('tokens').value,penalty:1.1}}
+function chosen(){return {a:+$('a').value,b:+$('b').value,rule:+$('operation').value,evidence:$('evidence').value}}
+function request(){return {...base(),selection:chosen(),extraction_id:lastExtraction?.id||null}}
+function state(){return {edition:'companion-rules-v1',run,current:request(),records,notes:$('notes').value}}
+async function persist(){await api('save',state())}
+function renderArchive(){let p=$('archive');p.replaceChildren();for(const r of records.slice().reverse()){let d=node('details');d.append(node('summary',r.step+' · '+r.model+' · '+r.input.companion+' · '+(r.selection?.operation||'no validated selection')),node('pre',r.step==='extraction'?r.raw_generated:r.hint),node('p',r.validation_error|| (r.total_seconds!==undefined?r.total_seconds+' s total':'')));p.append(d)}}
+async function act(msg,fn){if(busy)return;lock(true);try{status(msg);await fn();await persist()}catch(e){status(e.message)}finally{lock(false)}}
+$('stage').onchange=()=>{$('goal').value=rulesCfg.goals[$('stage').value]};
+$('companion').onchange=character;
+$('apply').onclick=()=>{try{apply();status('Vocabulary and operations updated.')}catch(e){status(e.message)}};
+$('extract').onclick=()=>act('Extracting characteristics and choosing an operation…',async()=>{
+ const r=await api('structured',base());records.push(r);lastExtraction=r;
+ $('extractDetails').hidden=false;$('extractDetails').open=true;$('extractPrompt').textContent=r.prompt;$('extractRaw').textContent=r.raw_generated;
+ $('validation').textContent=r.validation_error||'Selection validated. Review the fields below.';
+ if(r.selection){$('a').value=r.selection.a;$('b').value=r.selection.b;$('operation').value=r.selection.rule;$('evidence').value=r.selection.evidence}
+ lastRule=null;$('ruleOutput').textContent='Construct a hint using the selected or edited fields.';renderArchive();status(r.selection?'Extraction ready. Review and construct the rule.':'Invalid extraction. You can retry or choose the fields manually.');
+});
+$('rule').onclick=()=>act('Constructing deterministic hint…',async()=>{const r=await api('rule',request());records.push(r);lastRule=r;$('ruleOutput').textContent=r.hint;renderArchive();status('Rule constructed without a model call.')});
+$('express').onclick=()=>act('Expressing the selected rule in character…',async()=>{let d=request();d.temperature=+$('voiceTemp').value;d.tokens=+$('voiceTokens').value;const r=await api('expression',d);records.push(r);$('ruleOutput').textContent=r.selection.hint;$('voiceOutput').textContent=r.hint||'(No text generated)';$('voiceDetails').hidden=false;$('voicePrompt').textContent=r.prompt;$('voiceRaw').textContent=r.raw_generated;renderArchive();status('Compare the generated voice against the exact rule; '+(r.complete?'ends with punctuation.':'incomplete punctuation.'))});
+$('save').onclick=()=>act('Saving…',async()=>{status('Comparison saved.')});
+$('download').onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(state(),null,2)],{type:'application/json'}));let a=node('a');a.href=url;a.download='aporia-companion-rules-'+run+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+(async()=>{lock(true);try{cfg=await api('config');rulesCfg=await api('rules');run=(await api('new',{})).run;select('companion',Object.keys(cfg.companions).map(c=>[c,c]));select('stage',Object.keys(rulesCfg.goals).map(c=>[c,c]));$('goal').value=rulesCfg.goals.Appearance;select('model',cfg.models.map(c=>[c,c]));$('features').value=rulesCfg.features.join(', ');character();$('extract').disabled=!cfg.models.length;$('express').disabled=!cfg.models.length;status(cfg.models.length?'Ready. Try the rule directly, then extraction.':'No community models found. Manual rule construction is available.')}catch(e){status(e.message)}finally{lock(false)}})();
+</script></body></html>

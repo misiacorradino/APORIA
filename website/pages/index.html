@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>a walk</title>
+
+    <!-- Leaflet map library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/cities.js" defer></script>
+
+    <style>
+        /* CUSTOM FONT */
+
+        @font-face {
+            font-family: "Andale Mono";
+            src: url("/static/fonts/Andale%20Mono.ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* GENERAL STYLING */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #9F6198;
+            color: #ffffff;
+            font-family: "Andale Mono", monospace;
+        }
+
+        main {
+            max-width: 1180px;
+            margin: auto;
+            padding: 48px 24px;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.16em;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 84px);
+            font-weight: 400;
+            letter-spacing: -0.07em;
+            line-height: 0.98;
+            margin: 20px 0;
+        }
+
+        .intro {
+            max-width: 580px;
+            line-height: 1.6;
+            color: #ffffff;
+        }
+
+        /* UPLOAD AREA */
+
+        .upload {
+            margin: 40px 0;
+            padding: 32px;
+            background: #fff;
+            border: 1px dashed #999;
+            border-radius: 12px;
+            color: #242424;
+        }
+
+        input {
+            display: block;
+            margin-top: 18px;
+        }
+
+        #status {
+            margin-top: 16px;
+            color: #666;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        /* ORIGINAL WALK MAP */
+
+        #original-map {
+            height: 340px;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #route-view {
+            margin-bottom: 45px;
+        }
+
+        #route-view[hidden] {
+            display: none;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 16px 0;
+            font-size: 14px;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 400;
+            margin: 45px 0 24px;
+        }
+
+        /* CITY CARDS */
+
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .city-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .city-preview {
+            height: 160px;
+            background: #e9eae5;
+            display: grid;
+            place-items: center;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .city-info {
+            padding: 18px;
+        }
+
+        .city-info h3 {
+            font-weight: 400;
+            font-size: 20px;
+            margin: 0 0 8px;
+            color: #242424;
+        }
+
+        .city-info p {
+            font-size: 12px;
+            color: #777;
+            margin: 0;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+            .city-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .experiment-nav a {
+            display: inline-block;
+            padding: 12px 18px;
+            border: 1px solid white;
+            border-radius: 4px;
+            color: white;
+            background: transparent;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+    </style>
+
+    <link rel="stylesheet" href="/static/navigation.css">
+    <script src="/static/navigation.js" defer></script>
+</head>
+
+<body>
+
+    <main>
+
+        <nav id="navigation" class="experiment-nav" aria-label="Experiments"></nav>
+
+        <!-- INTRODUCTION -->
+
+        <p class="eyebrow">
+            A computational walking experiment
+        </p>
+
+        <h1>A walk</h1>
+
+        <p class="intro">
+            extracing data from a walk to narrate stories in other cities
+        </p>
+
+        <!-- FILE UPLOAD -->
+
+        <section class="upload">
+
+            <h2>Upload your walk</h2>
+
+            <p>
+                Select a GPX recording from Geo Tracker.
+            </p>
+
+            <input type="file" id="walk-file" accept=".gpx">
+
+            <p id="status">
+                No walk uploaded yet.
+            </p>
+
+        </section>
+
+        <!-- ORIGINAL RECORDED ROUTE -->
+
+        <section id="route-view" hidden>
+
+            <h2>Original recorded walk</h2>
+
+            <div id="original-map"></div>
+
+            <div class="stats" id="stats"></div>
+
+        </section>
+
+        <!-- DESTINATION CITIES -->
+
+        <section>
+
+            <h2>Ten possible destinations</h2>
+
+            <div class="city-grid" id="city-grid"></div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // ======================================
+        // 1. THE TEN DESTINATION CITIES
+        // ======================================
+
+        const cities = [
+            "Torino",
+            "Paris",
+            "Berlin",
+            "London",
+            "Dublin",
+            "Bilbao",
+            "Oslo",
+            "Porto",
+            "Sofia",
+            "Istanbul"
+        ];
+
+        const cityGrid = document.getElementById(
+            "city-grid"
+        );
+
+        const status = document.getElementById(
+            "status"
+        );
+
+        const fileInput = document.getElementById(
+            "walk-file"
+        );
+
+        let originalMap = null;
+
+
+        // ======================================
+        // 2. CREATE CITY CARDS
+        // ======================================
+
+        cities.forEach((city) => {
+
+            const card = document.createElement("article");
+            card.className = "city-card";
+
+            const preview = document.createElement("div");
+            preview.className = "city-preview";
+
+            preview.textContent = "Route not generated yet";
+
+            const info = document.createElement("div");
+            info.className = "city-info";
+
+            const heading = document.createElement("h3");
+            heading.textContent = city;
+
+            const description = document.createElement("p");
+            description.textContent = "Awaiting translation";
+
+            info.append(heading, description);
+
+            card.append(preview, info);
+
+            cityGrid.appendChild(card);
+
+        });
+
+
+        // ======================================
+        // 3. UPLOAD AND READ GPX FILE
+        // ======================================
+
+        fileInput.addEventListener("change", async () => {
+
+            const file = fileInput.files[0];
+
+            if (!file) return;
+
+            let stage = "preparing the upload";
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            try {
+
+                // SEND GPX TO PYTHON
+
+                stage = "sending GPX to Python";
+
+                status.textContent = "Uploading GPX...";
+
+                const response = await fetch("/api/walk", {
+                    method: "POST",
+                    body: formData
+                });
+
+
+                // READ THE RESPONSE
+
+                stage = "reading Python response";
+
+                status.textContent = "Reading GPS data...";
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        JSON.stringify(data.detail || data)
+                    );
+                }
+
+
+                // VALIDATE THE DATA
+
+                stage = "validating GPS points";
+
+                if (
+                    !Array.isArray(data.points) ||
+                    data.points.length < 2
+                ) {
+                    throw new Error(
+                        "No valid GPS route found."
+                    );
+                }
+
+                const coordinates = data.points.map(
+                    point => [
+                        Number(point.lat),
+                        Number(point.lon)
+                    ]
+                );
+
+                console.log(
+                    "GPS data received:",
+                    data.point_count,
+                    "points"
+                );
+
+
+                // ======================================
+                // 4. DISPLAY ORIGINAL ROUTE
+                // ======================================
+
+                stage = "displaying original map";
+
+                document.getElementById(
+                    "route-view"
+                ).hidden = false;
+
+                if (typeof L === "undefined") {
+                    throw new Error(
+                        "Leaflet map library did not load."
+                    );
+                }
+
+                // CREATE THE MAP
+
+                if (!originalMap) {
+
+                    originalMap = L.map("original-map");
+
+                    L.tileLayer(
+                        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                        {
+                            maxZoom: 19,
+                            attribution:
+                                "&copy; OpenStreetMap contributors"
+                        }
+                    ).addTo(originalMap);
+
+                }
+
+
+                // REMOVE PREVIOUS ROUTE
+
+                originalMap.eachLayer(layer => {
+
+                    if (layer instanceof L.Polyline) {
+                        originalMap.removeLayer(layer);
+                    }
+
+                });
+
+
+                // DRAW GPS WALKING ROUTE
+
+                stage = "drawing GPS route";
+
+                const route = L.polyline(
+                    coordinates,
+                    {
+                        color: "#b94f42",
+                        weight: 4
+                    }
+                ).addTo(originalMap);
+
+
+                // CENTRE THE MAP ON THE WALK
+
+                originalMap.invalidateSize();
+
+                originalMap.fitBounds(
+                    route.getBounds(),
+                    { padding: [24, 24] }
+                );
+
+
+                // ======================================
+                // 5. DISPLAY WALK INFORMATION
+                // ======================================
+
+                document.getElementById(
+                    "stats"
+                ).textContent =
+                    `${data.distance_km} km · ` +
+                    `${data.duration_minutes} minutes · ` +
+                    `${data.point_count} GPS points`;
+
+
+                // SUCCESS MESSAGE
+
+                status.textContent =
+                    "Walk uploaded successfully!";
+
+                window.dispatchEvent(
+                    new CustomEvent("walk:ready", {
+                        detail: data
+                    })
+                );
+
+                console.log(
+                    "Original map created successfully."
+                );
+
+
+            } catch (error) {
+
+                // ======================================
+                // 6. ERROR REPORTING
+                // ======================================
+
+                console.error(
+                    "Error during:",
+                    stage,
+                    error
+                );
+
+                status.textContent =
+                    `Error during ${stage}: ` +
+                    `${error.name}: ${error.message}`;
+
+            }
+
+        });
+
+    </script>
+    <script src="/static/storage.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+{
+  "mode": "collection",
+  "stage": 4,
+  "prompt": "Geography: Territory 1: Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.\nTerritory 2: Illustrative territory 2: a residential street, iron fencing, a small garden, paving stones.\nTerritory 3: Illustrative territory 3: a shopfront, a street corner, glass windows, a bicycle rack.\nTerritory 4: Illustrative territory 4: a park entrance, trees, a stone wall, a pedestrian path.\n\nInitial premise:\ninterested him. Details and minutiae, in other words.\n\nFirst object:\nWhat streetside objects face destruction?\nPhotographic interpretation: a neon sign, half faded, on a bended metal pole\n\nAssociated object:\nstreet-side objects that sing empty songs, of old empty moments.\nPhotographic interpretation: a pub sign, old and faded\n\nContrasting object:\nphotographs so damaged that there can be no read.\n\nAn object that answers the others: street signs under foot.\nPhotographic interpretation: a closing shop\n\nFinal object:\nobjects destroyed by fire or floods and now in fragments, covered with dust, covered with weeds, appearing on street signs, appearing with street signs in their entirety, appearing on street signs which have been cut up and placed on shacks, appearing on signs which point to a spot, detailed street signs, street signs advertising roadworks, street signs advertising street signs.\nPhotographic interpretation: old city ruins\n\nCabinet of curiosities. Title and inventory:",
+  "generated": "Objects destroyed by fire or floods and now in fragments, covered with dust, covered with weeds, appearing on street signs, appearing with street signs in their entirety, appearing on street signs which have been cut up and placed on shacks, appearing on signs which point to a spot, detailed street signs, street signs advertising roadworks, street signs advertising street signs.",
+  "raw_generated": "Objects destroyed by fire or floods and now in fragments, covered with dust, covered with weeds, appearing on street signs, appearing with street signs in their entirety, appearing on street signs which have been cut up and placed on shacks, appearing on signs which point to a spot, detailed street signs, street signs advertising roadworks, street signs advertising street signs.",
+  "closure": "natural",
+  "generated_tokens": 73,
+  "generation_seconds": 2.19,
+  "load_seconds": 0.0,
+  "model": "lab_20261212-222810-758fb4",
+  "base": "Xylolabs/Qwen3-4B-Base-MLX-4bit",
+  "seed": 63,
+  "temperature": 0.9,
+  "tokens": 120,
+  "closure_allowance": 100,
+  "penalty": 1.0,
+  "memory": "full",
+  "geography": "Territory 1: Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.\nTerritory 2: Illustrative territory 2: a residential street, iron fencing, a small garden, paving stones.\nTerritory 3: Illustrative territory 3: a shopfront, a street corner, glass windows, a bicycle rack.\nTerritory 4: Illustrative territory 4: a park entrance, trees, a stone wall, a pedestrian path.",
+  "initial": "",
+  "history": [
+    {
+      "generated": "What streetside objects face destruction?",
+      "response": "a neon sign, half faded, on a bended metal pole",
+      "notes": "",
+      "prompt": "Geography: Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.\n\nInitial premise:\ninterested him. Details and minutiae, in other words.\n\nThe first object in this collection. Riddle:",
+      "geography": "Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.",
+      "photo": null
+    },
+    {
+      "generated": "street-side objects that sing empty songs, of old empty moments.",
+      "response": "a pub sign, old and faded",
+      "notes": "",
+      "prompt": "Geography: Illustrative territory 2: a residential street, iron fencing, a small garden, paving stones.\n\nInitial premise:\ninterested him. Details and minutiae, in other words.\n\nFirst object:\nWhat streetside objects face destruction?\nPhotographic interpretation: a neon sign, half faded, on a bended metal pole\n\nSomething curious, next object to find:",
+      "geography": "Illustrative territory 2: a residential street, iron fencing, a small garden, paving stones.",
+      "photo": null
+    },
+    {
+      "generated": "photographs so damaged that there can be no read.\n\nAn object that answers the others: street signs under foot.",
+      "response": "a closing shop",
+      "notes": "",
+      "prompt": "Geography: Illustrative territory 3: a shopfront, a street corner, glass windows, a bicycle rack.\n\nInitial premise:\ninterested him. Details and minutiae, in other words.\n\nFirst object:\nWhat streetside objects face destruction?\nPhotographic interpretation: a neon sign, half faded, on a bended metal pole\n\nAssociated object:\nstreet-side objects that sing empty songs, of old empty moments.\nPhotographic interpretation: a pub sign, old and faded\n\nAn object that contradicts the others:",
+      "geography": "Illustrative territory 3: a shopfront, a street corner, glass windows, a bicycle rack.",
+      "photo": null
+    },
+    {
+      "generated": "objects destroyed by fire or floods and now in fragments, covered with dust, covered with weeds, appearing on street signs, appearing with street signs in their entirety, appearing on street signs which have been cut up and placed on shacks, appearing on signs which point to a spot, detailed street signs, street signs advertising roadworks, street signs advertising street signs.",
+      "response": "old city ruins",
+      "notes": "",
+      "prompt": "Geography: Illustrative territory 4: a park entrance, trees, a stone wall, a pedestrian path.\n\nInitial premise:\ninterested him. Details and minutiae, in other words.\n\nFirst object:\nWhat streetside objects face destruction?\nPhotographic interpretation: a neon sign, half faded, on a bended metal pole\n\nAssociated object:\nstreet-side objects that sing empty songs, of old empty moments.\nPhotographic interpretation: a pub sign, old and faded\n\nContrasting object:\nphotographs so damaged that there can be no read.\n\nAn object that answers the others: street signs under foot.\nPhotographic interpretation: a closing shop\n\nThe missing object. Riddle:",
+      "geography": "Illustrative territory 4: a park entrance, trees, a stone wall, a pedestrian path.",
+      "photo": null
+    }
+  ],
+  "trigger": "Cabinet of curiosities. Title and inventory:",
+  "premise": "interested him. Details and minutiae, in other words.",
+  "base_seed": 63,
+  "premise_attempt": 0
+}

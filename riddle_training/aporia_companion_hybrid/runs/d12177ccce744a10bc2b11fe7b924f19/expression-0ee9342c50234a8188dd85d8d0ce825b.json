@@ -1,0 +1,111 @@
+{
+  "model": "ArityFlow RolePlay",
+  "source": "ArityFlow/ArityFlow-Qwen3-4B-Instruct-2507-RolePlay",
+  "revision": "4cc6dfb1c59603ce2f21435f8431b6602e613054",
+  "companion": "Storyteller",
+  "settings": {
+    "seed": 63,
+    "temperature": 0.6,
+    "tokens": 60,
+    "penalty": 1.1
+  },
+  "content_prompt": "You are The Storyteller. Notice traces, objects, inscriptions and possible connections to the unfolding fictional story. Speak as a curious teller of tales.\nExpress the following fixed investigative instruction in your own friendly, curious voice. Keep its investigation goal, two characteristics and operation unchanged. One clear sentence. Do not add objects, locations, actions, facts, explanations or a second riddle. Return the hint only.\nFind a possible connection between something buried and something covered in dust; let it suggest the creature's appearance.",
+  "prompt": "<|im_start|>user\nYou are The Storyteller. Notice traces, objects, inscriptions and possible connections to the unfolding fictional story. Speak as a curious teller of tales.\nExpress the following fixed investigative instruction in your own friendly, curious voice. Keep its investigation goal, two characteristics and operation unchanged. One clear sentence. Do not add objects, locations, actions, facts, explanations or a second riddle. Return the hint only.\nFind a possible connection between something buried and something covered in dust; let it suggest the creature's appearance.<|im_end|>\n<|im_start|>assistant\n",
+  "raw_generated": "Ah, what an intriguing clue! When you say \"something buried\" and \"something covered in dust,\" I wonder... perhaps there's a forgotten symbol beneath the soil that mirrors the creature's most striking feature? What do you think?",
+  "hint": "Ah, what an intriguing clue! When you say \"something buried\" and \"something covered in dust,\" I wonder... perhaps there's a forgotten symbol beneath the soil that mirrors the creature's most striking feature? What do you think?",
+  "tokens": 48,
+  "complete": true,
+  "generation_seconds": 1.19,
+  "load_seconds": 0.0,
+  "total_seconds": 1.19,
+  "selection": {
+    "fixed": 0,
+    "interpreted": "covered in dust",
+    "rule": 1,
+    "fixed_evidence": "buried",
+    "interpreted_evidence": "dust is below",
+    "reverse": false,
+    "feature_fixed": "buried",
+    "feature_interpreted": "covered in dust",
+    "feature_a": "buried",
+    "feature_b": "covered in dust",
+    "operation": "Association",
+    "hint": "Find a possible connection between something buried and something covered in dust; let it suggest the creature's appearance."
+  },
+  "id": "0ee9342c50234a8188dd85d8d0ce825b",
+  "step": "expression",
+  "input": {
+    "run": "d12177ccce744a10bc2b11fe7b924f19",
+    "companion": "Storyteller",
+    "personality": "Notice traces, objects, inscriptions and possible connections to the unfolding fictional story. Speak as a curious teller of tales.",
+    "riddle": "Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "premise": "",
+    "memory": "",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Trace",
+        "Look for something {a} that seems to have become {b}, as a clue to {goal}."
+      ],
+      [
+        "Association",
+        "Find a possible connection between something {a} and something {b}; let it suggest {goal}."
+      ],
+      [
+        "Imagined story",
+        "Look for something {a} that might once have been {b}; what could it tell you about {goal}?"
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.6,
+    "tokens": 60,
+    "penalty": 1.1,
+    "selection": {
+      "fixed": 0,
+      "interpreted": "covered in dust",
+      "rule": 1,
+      "fixed_evidence": "buried",
+      "interpreted_evidence": "dust is below",
+      "reverse": false
+    },
+    "selection_origin": "model",
+    "extraction_id": "7068775f035a4d9cb45a4cb3dcf0f70b"
+  }
+}

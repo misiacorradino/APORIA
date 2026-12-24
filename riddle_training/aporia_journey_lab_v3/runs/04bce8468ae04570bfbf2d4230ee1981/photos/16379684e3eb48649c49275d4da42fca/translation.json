@@ -1,0 +1,12 @@
+{
+  "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "prompt": "Describe the visible objects, materials, colours, distinctive details and spatial relationships. Use short phrases. Maximum 50 words. Do not repeat information or interpret its meaning.",
+  "formatted_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Describe the visible objects, materials, colours, distinctive details and spatial relationships. Use short phrases. Maximum 50 words. Do not repeat information or interpret its meaning.<|im_end|>\n<|im_start|>assistant\n",
+  "caption": "A single bird flies against a hazy, overcast sky. A large, blurry crane silhouette is visible on the left. The scene is covered in raindrops, creating a soft, monochrome, and somewhat abstract image. The bird is in the upper right, flying from left to right.",
+  "visual_temperature": 0.1,
+  "visual_max_tokens": 256,
+  "load_seconds": 2.69,
+  "generation_seconds": 2.71,
+  "seconds": 5.43,
+  "processed_image": "photo.jpg"
+}

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Hurricane / Live</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        body {
+            background: #9F6198;
+            color: white;
+            font-family: "Andale Mono", monospace;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        #map {
+            height: 350px;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        button {
+            font: inherit;
+            padding: 12px;
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            cursor: pointer;
+        }
+
+        .data {
+            border: 1px solid white;
+            padding: 15px;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        a {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="/">← AI-Walk</a>
+
+    <h1>HURRICANE / LIVE</h1>
+
+    <p>01 / Geographical reality</p>
+
+    <button id="start">Start GPS</button>
+    <button id="stop" disabled>Stop GPS</button>
+
+    <div class="data">
+        Status: <span id="status">Not connected</span><br>
+        Latitude: <span id="latitude">—</span><br>
+        Longitude: <span id="longitude">—</span><br>
+        Accuracy: <span id="accuracy">—</span><br>
+        Distance: <span id="distance">0 m</span><br>
+        Recorded points: <span id="points">0</span>
+    </div>
+
+    <p>03 / Conditions of the walk</p>
+
+    <div class="data">
+        Time remaining:
+        <span id="time-remaining">15:00</span><br>
+
+        Distance remaining:
+        <span id="distance-remaining">800 m</span><br>
+
+        Encounters completed:
+        <span id="encounters">0 / 4</span><br>
+
+        Walk status:
+        <span id="walk-status">Not started</span>
+    </div>
+
+    <button id="start-walk">Begin walk</button>
+    <button id="complete-encounter" disabled>
+        Complete encounter
+    </button>
+    <button id="end-walk" disabled>End walk</button>
+
+    <div id="map"></div>
+
+    <p>02 / Geographical translation</p>
+
+    <label for="radius">Search radius (metres)</label>
+
+    <input id="radius" type="number" value="300" min="50" max="2000">
+
+    <button id="retrieve">
+        Retrieve surroundings
+    </button>
+
+    <div class="data">
+        <p id="geography-status">Waiting for retrieval.</p>
+
+        <pre id="geography" style="white-space: pre-wrap;"></pre>
+    </div>
+    <p>04 / The machine</p>
+
+    <div class="data">
+
+        <label for="model-select">Model</label>
+
+        <select id="model-select">
+            <option value="Original">Original</option>
+        </select>
+
+        <p>Temperature</p>
+
+        <input id="live-temperature" type="number" min="0" max="2" step="0.1" value="0.9">
+
+        <p>Maximum tokens</p>
+
+        <input id="live-tokens" type="number" min="1" max="1000" value="200">
+
+        <p>Linguistic trigger</p>
+
+        <textarea id="live-opening" style="width: 100%; min-height: 80px;">Riddles to solve during a walk:
+1.</textarea>
+
+    </div>
+
+    <p>05 / Dialogue</p>
+
+    <div class="data">
+
+        <p id="dialogue-status">
+            The machine is waiting.
+        </p>
+
+        <h2 id="machine-output" style="white-space: pre-wrap;
+               font-weight: normal;
+               overflow-wrap: anywhere;">
+        </h2>
+
+        <textarea id="human-response" placeholder="Your interpretation..." style="width: 100%; min-height: 100px;"
+            disabled></textarea>
+
+        <button id="submit-response" disabled>
+            Respond
+        </button>
+
+        <button id="retry-generation" hidden>
+            Retry generation
+        </button>
+
+    </div>
+
+    <details class="data">
+
+        <summary>What the machine receives</summary>
+
+        <pre id="live-prompt" style="white-space: pre-wrap;
+                overflow-wrap: anywhere;"></pre>
+
+    </details>
+    <script>
+
+
+
+        const $ = id => document.getElementById(id);
+
+        const map = L.map("map").setView([0, 0], 2);
+
+        L.tileLayer(
+            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                attribution: "&copy; OpenStreetMap contributors",
+                maxZoom: 19
+            }
+        ).addTo(map);
+
+        let marker = null;
+        let accuracyCircle = null;
+        let watchId = null;
+        let previousPosition = null;
+        let distance = 0;
+        let route = [];
+
+        const routeLine = L.polyline([], {
+            color: "#9F6198",
+            weight: 5
+        }).addTo(map);
+
+        function updatePosition(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+            const accuracy = position.coords.accuracy;
+
+            const current = L.latLng(latitude, longitude);
+
+            $("latitude").textContent = latitude.toFixed(6);
+            $("longitude").textContent = longitude.toFixed(6);
+            $("accuracy").textContent = Math.round(accuracy) + " m";
+
+            if (!marker) {
+                marker = L.marker(current).addTo(map);
+                map.setView(current, 18);
+
+                accuracyCircle = L.circle(current, {
+                    radius: accuracy,
+                    color: "#9F6198",
+                    fillOpacity: 0.1
+                }).addTo(map);
+
+            } else {
+                marker.setLatLng(current);
+                accuracyCircle.setLatLng(current);
+                accuracyCircle.setRadius(accuracy);
+            }
+
+            // Ignore very inaccurate positions.
+            if (accuracy > 30) {
+                $("status").textContent = "Waiting for better accuracy";
+                return;
+            }
+
+            $("status").textContent = "GPS connected";
+
+            if (previousPosition) {
+                const movement = previousPosition.distanceTo(current);
+
+                // Reduce distance caused by small GPS fluctuations.
+                if (movement < 5) {
+
+                    route[route.length - 1].timestamp =
+                        position.timestamp;
+
+                    return;
+                }
+
+                distance += movement;
+            }
+
+            route.push({
+                latitude,
+                longitude,
+                accuracy,
+                timestamp: position.timestamp
+            });
+
+            routeLine.addLatLng(current);
+            previousPosition = current;
+
+            $("distance").textContent = Math.round(distance) + " m";
+            $("points").textContent = route.length;
+
+            map.panTo(current);
+        }
+
+        function gpsError(error) {
+            $("status").textContent = error.message;
+
+            if (error.code === 1) stopGPS();
+        }
+
+        function startGPS() {
+            if (watchId !== null) return;
+
+            if (!navigator.geolocation) {
+                $("status").textContent = "GPS unavailable";
+                return;
+            }
+
+            previousPosition = null;
+
+            $("status").textContent = "Connecting...";
+            $("start").disabled = true;
+            $("stop").disabled = false;
+
+            watchId = navigator.geolocation.watchPosition(
+                updatePosition,
+                gpsError,
+                {
+                    enableHighAccuracy: true,
+                    maximumAge: 0,
+                    timeout: 15000
+                }
+            );
+        }
+
+        function stopGPS() {
+            if (watchId !== null) {
+                navigator.geolocation.clearWatch(watchId);
+                watchId = null;
+            }
+
+            $("status").textContent = "Tracking stopped";
+            $("start").disabled = false;
+            $("stop").disabled = true;
+        }
+
+        $("start").addEventListener("click", startGPS);
+        $("stop").addEventListener("click", stopGPS);
+
+        $("retrieve").addEventListener("click", async () => {
+
+            const button = $("retrieve");
+
+            if (!previousPosition) {
+                $("geography-status").textContent =
+                    "Start GPS and wait for an accurate position.";
+                return;
+            }
+
+            button.disabled = true;
+
+            $("geography-status").textContent =
+                "Retrieving contemporary geography...";
+
+            $("geography").textContent = "";
+
+            try {
+
+                const response = await fetch(
+                    "/api/hurricane-live/geography",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            lat: previousPosition.lat,
+                            lon: previousPosition.lng,
+                            radius_m: Number($("radius").value)
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.detail);
+                }
+
+                const streets = result.streets.map(
+                    street =>
+                        `${street.name} — ${street.distance_m} m`
+                ).join("\n");
+
+                $("geography").textContent =
+                    streets +
+                    "\n\nLINGUISTIC MATERIAL:\n\n" +
+                    (result.geography || "No named roads found.");
+
+                $("geography-status").textContent =
+                    "Source: " + result.source;
+
+            } catch (error) {
+
+                $("geography-status").textContent =
+                    "Error: " + error.message;
+
+            } finally {
+
+                button.disabled = false;
+            }
+        });
+
+        // ==================================
+        // CONDITIONS OF THE WALK
+        // ==================================
+
+        const TIME_LIMIT = 15 * 60;
+        const DISTANCE_LIMIT = 800;
+        const ENCOUNTER_LIMIT = 4;
+
+        let walkActive = false;
+        let walkStarted = false;
+        let walkStartTime = null;
+        let walkTimer = null;
+        let encounterCount = 0;
+        let startingDistance = 0;
+
+        function updateWalk() {
+
+            if (!walkActive) return;
+
+            const elapsed = Math.floor(
+                (Date.now() - walkStartTime) / 1000
+            );
+
+            const remaining = Math.max(
+                0, TIME_LIMIT - elapsed
+            );
+
+            const walked = distance - startingDistance;
+
+            const distanceRemaining = Math.max(
+                0, DISTANCE_LIMIT - walked
+            );
+
+            const minutes = Math.floor(remaining / 60);
+            const seconds = remaining % 60;
+
+            $("time-remaining").textContent =
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0");
+
+            $("distance-remaining").textContent =
+                Math.round(distanceRemaining) + " m";
+
+            if (remaining <= 0) {
+                endWalk("Time limit reached.");
+            }
+
+            else if (walked >= DISTANCE_LIMIT) {
+                endWalk("Distance limit reached.");
+            }
+        }
+
+        function beginWalk() {
+
+            if (walkStarted) return;
+
+            if (!previousPosition || watchId === null) {
+                $("walk-status").textContent =
+                    "Connect GPS first.";
+                return;
+            }
+
+            walkActive = true;
+            walkStarted = true;
+            walkStartTime = Date.now();
+            startingDistance = distance;
+            encounterCount = 0;
+
+            $("walk-status").textContent = "In progress";
+
+            $("start-walk").disabled = true;
+            $("complete-encounter").disabled = false;
+            $("end-walk").disabled = false;
+            $("stop").disabled = true;
+
+            walkTimer = setInterval(updateWalk, 250);
+
+            updateWalk();
+        }
+
+        function completeEncounter() {
+
+            updateWalk();
+
+            if (!walkActive) return;
+
+            encounterCount++;
+
+            $("encounters").textContent =
+                encounterCount + " / " + ENCOUNTER_LIMIT;
+
+            if (encounterCount >= ENCOUNTER_LIMIT) {
+                endWalk("All four encounters completed.");
+            }
+        }
+
+        function endWalk(reason) {
+
+            walkActive = false;
+
+            clearInterval(walkTimer);
+
+            $("walk-status").textContent = reason;
+
+            $("complete-encounter").disabled = true;
+            $("end-walk").disabled = true;
+
+            awaitingResponse = false;
+
+            $("human-response").disabled = true;
+            $("submit-response").disabled = true;
+            $("retry-generation").hidden = true;
+
+            $("dialogue-status").textContent =
+                "The dialogue has ended.";
+
+            stopGPS();
+        }
+
+        $("end-walk").addEventListener(
+            "click",
+            () => endWalk("Walk ended by participant.")
+        );
+
+        // ==================================
+        // LIVE DIALOGUE
+        // ==================================
+
+        let generating = false;
+        let awaitingResponse = false;
+
+        let previousGeneration = "";
+        let lastHumanResponse = "";
+
+        let generationSettings = null;
+
+        const dialogueHistory = [];
+
+        $("complete-encounter").hidden = true;
+
+
+        // Load available models
+
+        async function loadModels() {
+
+            try {
+
+                const response = await fetch(
+                    "/api/hurricane-live/models"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not load models.");
+                }
+
+                const result = await response.json();
+
+                $("model-select").innerHTML = "";
+
+                result.models.forEach(name => {
+
+                    const option = document.createElement("option");
+
+                    option.value = name;
+                    option.textContent = name;
+
+                    $("model-select").appendChild(option);
+                });
+
+            } catch (error) {
+
+                $("dialogue-status").textContent =
+                    error.message;
+            }
+        }
+
+        loadModels();
+
+
+        // Generate machine response
+
+        async function machineSpeaks() {
+
+            updateWalk();
+
+            if (!walkActive || generating || awaitingResponse) {
+                return;
+            }
+
+            $("retry-generation").hidden = true;
+
+            if (!previousPosition || watchId === null) {
+
+                $("dialogue-status").textContent =
+                    "Waiting for GPS.";
+
+                $("retry-generation").hidden = false;
+
+                return;
+            }
+
+            const latestPoint = route[route.length - 1];
+
+            // Require a recent, reasonably accurate position.
+
+            if (
+                !latestPoint ||
+                Date.now() - latestPoint.timestamp > 60000
+            ) {
+
+                $("dialogue-status").textContent =
+                    "GPS tracking point is too old.";
+
+                $("retry-generation").hidden = false;
+
+                return;
+            }
+
+            generating = true;
+
+            $("human-response").disabled = true;
+            $("submit-response").disabled = true;
+
+            $("dialogue-status").textContent =
+                "The machine is interpreting your surroundings...";
+
+            $("machine-output").textContent = "";
+
+            try {
+
+                const response = await fetch(
+                    "/api/hurricane-live/generate",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+
+                            lat: previousPosition.lat,
+                            lon: previousPosition.lng,
+
+                            ...generationSettings,
+
+                            previous_generation: previousGeneration,
+
+                            human_response: lastHumanResponse
+
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.detail);
+                }
+
+                updateWalk();
+
+                if (!walkActive) return;
+
+                if (!result.generated) {
+                    throw new Error("No language generated.");
+                }
+
+                previousGeneration = result.generated;
+
+                dialogueHistory.push({
+                    encounter: encounterCount + 1,
+                    timestamp: new Date().toISOString(),
+                    model: result.model,
+                    geography: result.context,
+                    prompt: result.prompt,
+                    generated: result.generated
+                });
+
+                $("machine-output").textContent =
+                    result.generated;
+
+                $("live-prompt").textContent =
+                    result.prompt;
+
+                $("dialogue-status").textContent =
+                    "The machine is waiting for your response.";
+
+                awaitingResponse = true;
+
+                $("human-response").value = "";
+                $("human-response").disabled = false;
+                $("submit-response").disabled = false;
+
+            } catch (error) {
+
+                if (walkActive) {
+
+                    $("dialogue-status").textContent =
+                        "Error: " + error.message;
+
+                    $("retry-generation").hidden = false;
+                }
+
+            } finally {
+
+                generating = false;
+            }
+        }
+
+
+        // Begin the dialogue
+
+        $("start-walk").addEventListener("click", () => {
+
+            generationSettings = {
+
+                model: $("model-select").value,
+
+                radius_m: Number($("radius").value),
+
+                temperature: Number(
+                    $("live-temperature").value
+                ),
+
+                max_tokens: Number(
+                    $("live-tokens").value
+                ),
+
+                opening: $("live-opening").value
+            };
+
+            beginWalk();
+
+            if (!walkActive) return;
+
+            // Fix the experimental conditions for this walk.
+
+            [
+                "model-select",
+                "radius",
+                "live-temperature",
+                "live-tokens",
+                "live-opening"
+            ].forEach(id => {
+
+                $(id).disabled = true;
+            });
+
+            $("complete-encounter").disabled = true;
+
+            machineSpeaks();
+        });
+
+
+        // Human responds
+
+        $("submit-response").addEventListener("click", () => {
+
+            updateWalk();
+
+            if (!walkActive || !awaitingResponse || generating) {
+                return;
+            }
+
+            const response = $("human-response").value.trim();
+
+            if (!response) {
+
+                $("dialogue-status").textContent =
+                    "Introduce your response first.";
+
+                return;
+            }
+
+            awaitingResponse = false;
+            lastHumanResponse = response;
+
+            $("submit-response").disabled = true;
+            $("human-response").disabled = true;
+
+            dialogueHistory[
+                dialogueHistory.length - 1
+            ].human_response = response;
+
+            completeEncounter();
+
+            if (!walkActive) {
+
+                $("dialogue-status").textContent =
+                    "The dialogue has ended.";
+
+                return;
+            }
+
+            machineSpeaks();
+        });
+
+
+        $("retry-generation").addEventListener(
+            "click", machineSpeaks
+        );
+
+
+
+    </script>
+
+</body>
+
+</html>

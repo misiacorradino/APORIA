@@ -1,0 +1,12 @@
+{
+  "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "prompt": "Describe the visible objects, materials, colours, distinctive details and spatial relationships. Use short phrases. Maximum 50 words. Do not repeat information or interpret its meaning.",
+  "formatted_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Describe the visible objects, materials, colours, distinctive details and spatial relationships. Use short phrases. Maximum 50 words. Do not repeat information or interpret its meaning.<|im_end|>\n<|im_start|>assistant\n",
+  "caption": "A weathered stone pillar stands amidst a grassy, leaf-strewn ground. A small, leafy plant grows from the base of the pillar. Dried leaves and a few yellow flowers are scattered around. The scene is bathed in soft, warm light.",
+  "visual_temperature": 0.1,
+  "visual_max_tokens": 256,
+  "load_seconds": 2.11,
+  "generation_seconds": 1.73,
+  "seconds": 3.86,
+  "processed_image": "photo.jpg"
+}

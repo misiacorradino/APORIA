@@ -1,0 +1,12 @@
+{
+  "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "prompt": "Describe the visible objects, materials, colours, distinctive details and spatial relationships. Use short phrases. Maximum 50 words. Do not repeat information or interpret its meaning.",
+  "formatted_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Describe the visible objects, materials, colours, distinctive details and spatial relationships. Use short phrases. Maximum 50 words. Do not repeat information or interpret its meaning.<|im_end|>\n<|im_start|>assistant\n",
+  "caption": "A black and white image of a wooden crucifix. Jesus is depicted with arms outstretched, wearing a crown of thorns and a robe. The cross is made of wood, and the background is a light-colored wooden wall.",
+  "visual_temperature": 0.1,
+  "visual_max_tokens": 256,
+  "load_seconds": 2.36,
+  "generation_seconds": 1.69,
+  "seconds": 4.07,
+  "processed_image": "photo.jpg"
+}

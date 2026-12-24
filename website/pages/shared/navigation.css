@@ -1,0 +1,25 @@
+.experiment-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 30px;
+}
+
+.experiment-nav a {
+    display: inline-block;
+    padding: 12px 18px;
+    border: 1px solid white;
+    border-radius: 4px;
+    color: white;
+    background: transparent;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.experiment-nav a:hover,
+.experiment-nav a.active {
+    background: white;
+    color: #65315f;
+}

@@ -1,0 +1,35 @@
+{
+  "mode": "collection",
+  "stage": 1,
+  "prompt": "Geography: Illustrative territory 2: a residential street, iron fencing, a small garden, paving stones.\n\nInitial premise:\ninterested him. Details and minutiae, in other words.\n\nFirst object:\nWhat streetside objects face destruction?\nPhotographic interpretation: a neon sign, half faded, on a bended metal pole\n\nSomething curios, next object:",
+  "generated": "",
+  "raw_generated": "",
+  "closure": "failed",
+  "generated_tokens": 1,
+  "generation_seconds": 0.21,
+  "load_seconds": 0.0,
+  "model": "lab_20261212-222810-758fb4",
+  "base": "Xylolabs/Qwen3-4B-Base-MLX-4bit",
+  "seed": 63,
+  "temperature": 0.9,
+  "tokens": 120,
+  "closure_allowance": 100,
+  "penalty": 1.0,
+  "memory": "full",
+  "geography": "Illustrative territory 2: a residential street, iron fencing, a small garden, paving stones.",
+  "initial": "",
+  "history": [
+    {
+      "generated": "What streetside objects face destruction?",
+      "response": "a neon sign, half faded, on a bended metal pole",
+      "notes": "",
+      "prompt": "Geography: Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.\n\nInitial premise:\ninterested him. Details and minutiae, in other words.\n\nThe first object in this collection. Riddle:",
+      "geography": "Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.",
+      "photo": null
+    }
+  ],
+  "trigger": "Something curios, next object:",
+  "premise": "interested him. Details and minutiae, in other words.",
+  "base_seed": 63,
+  "premise_attempt": 0
+}

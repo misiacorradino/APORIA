@@ -1,0 +1,12 @@
+{
+  "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "prompt": "Describe the visible objects, materials, colours, distinctive details and spatial relationships. Use short phrases. Maximum 50 words. Do not repeat information or interpret its meaning.",
+  "formatted_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Describe the visible objects, materials, colours, distinctive details and spatial relationships. Use short phrases. Maximum 50 words. Do not repeat information or interpret its meaning.<|im_end|>\n<|im_start|>assistant\n",
+  "caption": "A black and white image of a stone wall with stenciled text. The text reads \"BURN THE HAIRLACE\". A stylized candle is depicted on the left. The wall is rough and textured.",
+  "visual_temperature": 0.1,
+  "visual_max_tokens": 256,
+  "load_seconds": 2.44,
+  "generation_seconds": 2.45,
+  "seconds": 4.92,
+  "processed_image": "photo.jpg"
+}

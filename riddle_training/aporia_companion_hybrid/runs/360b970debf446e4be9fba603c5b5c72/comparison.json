@@ -1,0 +1,170 @@
+{
+  "edition": "companion-hybrid-v1",
+  "run": "360b970debf446e4be9fba603c5b5c72",
+  "current": {
+    "run": "360b970debf446e4be9fba603c5b5c72",
+    "companion": "Twins",
+    "personality": "Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.",
+    "riddle": "The earth, that’s the beast we found,\nAnd three upon it stood;\nWe eight strange persons saw—\nWhat was this, too, or what?",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "premise": "",
+    "memory": "",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Duality",
+        "Look for something that appears both {a} and {b}; let it suggest {goal}."
+      ],
+      [
+        "Contrast",
+        "Find something {a} beside something {b} that could suggest {goal}."
+      ],
+      [
+        "Resemblance",
+        "Look for a resemblance to a face in something {a} or {b}, as a clue to {goal}."
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1,
+    "selection": {
+      "fixed": 0,
+      "interpreted": "",
+      "rule": 0,
+      "fixed_evidence": "",
+      "interpreted_evidence": "",
+      "reverse": false
+    },
+    "selection_origin": "manual or edited",
+    "extraction_id": null
+  },
+  "records": [
+    {
+      "model": "ArityFlow RolePlay",
+      "source": "ArityFlow/ArityFlow-Qwen3-4B-Instruct-2507-RolePlay",
+      "revision": "4cc6dfb1c59603ce2f21435f8431b6602e613054",
+      "companion": "Twins",
+      "settings": {
+        "seed": 63,
+        "temperature": 0.4,
+        "tokens": 120,
+        "penalty": 1.1
+      },
+      "content_prompt": "Select exactly ONE fixed observable characteristic by its index, and invent ONE additional observable adjective or short adjective phrase grounded in the original riddle. The new phrase must not duplicate any item in the fixed vocabulary. Derive the new characteristic exclusively from the current riddle. It must fit grammatically after 'something' or 'appears'. Avoid named objects, places, people, unavailable events, unsafe actions, or claims that something actually exists. Choose ONE numbered operation compatible with both characteristics and the investigation goal. Quote exact words from the riddle for each characteristic, even if interpreting them metaphorically. Use geography and earlier discoveries only to help select feasible clues, not as evidence for invented facts. Return only JSON: Return a valid JSON object with six fields: fixed (integer index), interpreted (new adjective phrase), rule (integer index), fixed_evidence (string), interpreted_evidence (string), reverse (boolean). reverse=true places the interpreted characteristic first in the rule; false places the fixed characteristic first.\n\nCompanion: Twins\nCharacter: Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.\nInvestigation goal: the creature's appearance\nRiddle: The earth, that’s the beast we found,\nAnd three upon it stood;\nWe eight strange persons saw—\nWhat was this, too, or what?\nGeography: A pedestrian square, brick buildings, a church, trees, a bench.\nFictional premise: \nEarlier discoveries: \n\nFixed vocabulary (indices):\n0: buried\n1: elevated\n2: light\n3: dark\n4: rough\n5: smooth\n6: still\n7: moving\n8: old\n9: new\n10: natural\n11: artificial\n12: solid\n13: transparent\n14: round\n15: angular\n16: large\n17: small\n18: hidden\n19: visible\n20: empty\n21: full\n22: dusty\n23: shiny\n24: human-like\n25: animal-like\n26: broken\n27: whole\n28: low\n29: high\n30: repeated\n31: singular\n\nOperations (indices):\n0: Duality — Look for something that appears both {a} and {b}; let it suggest {goal}.\n1: Contrast — Find something {a} beside something {b} that could suggest {goal}.\n2: Resemblance — Look for a resemblance to a face in something {a} or {b}, as a clue to {goal}.",
+      "prompt": "<|im_start|>user\nSelect exactly ONE fixed observable characteristic by its index, and invent ONE additional observable adjective or short adjective phrase grounded in the original riddle. The new phrase must not duplicate any item in the fixed vocabulary. Derive the new characteristic exclusively from the current riddle. It must fit grammatically after 'something' or 'appears'. Avoid named objects, places, people, unavailable events, unsafe actions, or claims that something actually exists. Choose ONE numbered operation compatible with both characteristics and the investigation goal. Quote exact words from the riddle for each characteristic, even if interpreting them metaphorically. Use geography and earlier discoveries only to help select feasible clues, not as evidence for invented facts. Return only JSON: Return a valid JSON object with six fields: fixed (integer index), interpreted (new adjective phrase), rule (integer index), fixed_evidence (string), interpreted_evidence (string), reverse (boolean). reverse=true places the interpreted characteristic first in the rule; false places the fixed characteristic first.\n\nCompanion: Twins\nCharacter: Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.\nInvestigation goal: the creature's appearance\nRiddle: The earth, that’s the beast we found,\nAnd three upon it stood;\nWe eight strange persons saw—\nWhat was this, too, or what?\nGeography: A pedestrian square, brick buildings, a church, trees, a bench.\nFictional premise: \nEarlier discoveries: \n\nFixed vocabulary (indices):\n0: buried\n1: elevated\n2: light\n3: dark\n4: rough\n5: smooth\n6: still\n7: moving\n8: old\n9: new\n10: natural\n11: artificial\n12: solid\n13: transparent\n14: round\n15: angular\n16: large\n17: small\n18: hidden\n19: visible\n20: empty\n21: full\n22: dusty\n23: shiny\n24: human-like\n25: animal-like\n26: broken\n27: whole\n28: low\n29: high\n30: repeated\n31: singular\n\nOperations (indices):\n0: Duality — Look for something that appears both {a} and {b}; let it suggest {goal}.\n1: Contrast — Find something {a} beside something {b} that could suggest {goal}.\n2: Resemblance — Look for a resemblance to a face in something {a} or {b}, as a clue to {goal}.<|im_end|>\n<|im_start|>assistant\n",
+      "raw_generated": "{\n  \"fixed\": 0,\n  \"interpreted\": \"buried beneath the earth's crust\",\n  \"rule\": 1,\n  \"fixed_evidence\": \"The earth, that’s the beast we found, And three upon it stood;\",\n  \"interpreted_evidence\": \"We eight strange persons saw— What was this, too, or what?\",\n  \"reverse\": false\n}",
+      "hint": "{\n  \"fixed\": 0,\n  \"interpreted\": \"buried beneath the earth's crust\",\n  \"rule\": 1,\n  \"fixed_evidence\": \"The earth, that’s the beast we found, And three upon it stood;\",\n  \"interpreted_evidence\": \"We eight strange persons saw— What was this, too, or what?\",\n  \"reverse\": false\n}",
+      "tokens": 81,
+      "complete": false,
+      "generation_seconds": 2.69,
+      "load_seconds": 1.1,
+      "total_seconds": 3.78,
+      "selection": null,
+      "validation_error": "Enter one new observable adjective phrase (1–7 words, letters, spaces or hyphens).",
+      "id": "a8fa1121317d4a1c802503af85e36c47",
+      "step": "extraction",
+      "input": {
+        "run": "360b970debf446e4be9fba603c5b5c72",
+        "companion": "Twins",
+        "personality": "Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.",
+        "riddle": "The earth, that’s the beast we found,\nAnd three upon it stood;\nWe eight strange persons saw—\nWhat was this, too, or what?",
+        "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+        "premise": "",
+        "memory": "",
+        "stage": "Appearance",
+        "goal": "the creature's appearance",
+        "features": [
+          "buried",
+          "elevated",
+          "light",
+          "dark",
+          "rough",
+          "smooth",
+          "still",
+          "moving",
+          "old",
+          "new",
+          "natural",
+          "artificial",
+          "solid",
+          "transparent",
+          "round",
+          "angular",
+          "large",
+          "small",
+          "hidden",
+          "visible",
+          "empty",
+          "full",
+          "dusty",
+          "shiny",
+          "human-like",
+          "animal-like",
+          "broken",
+          "whole",
+          "low",
+          "high",
+          "repeated",
+          "singular"
+        ],
+        "rules": [
+          [
+            "Duality",
+            "Look for something that appears both {a} and {b}; let it suggest {goal}."
+          ],
+          [
+            "Contrast",
+            "Find something {a} beside something {b} that could suggest {goal}."
+          ],
+          [
+            "Resemblance",
+            "Look for a resemblance to a face in something {a} or {b}, as a clue to {goal}."
+          ]
+        ],
+        "model": "ArityFlow RolePlay",
+        "seed": 63,
+        "temperature": 0.4,
+        "tokens": 120,
+        "penalty": 1.1
+      }
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aporia / Companion laboratory</title>
+<style>
+:root{color-scheme:dark;--paper:#f3f0e7;--coral:#d36d73;--ink:#252525;--muted:#a5a69c}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.6 ui-monospace,"Andale Mono",monospace}main{max-width:1180px;margin:auto;padding:28px}h1{font-size:clamp(24px,4vw,36px);font-weight:400;letter-spacing:.07em;margin:8px 0}h2{font-size:19px;font-weight:400}h3{font-size:14px;font-weight:400;color:var(--coral)}p{max-width:76ch}.muted,label{color:var(--muted)}label{display:block;font-size:12px;margin:8px 0}input,textarea,select,button{font:inherit;color:inherit}input,textarea,select{width:100%;background:#1d1d1d;border:1px solid #686863;border-radius:0;padding:9px}textarea{min-height:84px;resize:vertical}button{background:none;border:1px solid var(--muted);padding:10px 14px;cursor:pointer}button:disabled,fieldset:disabled{opacity:.55}button.primary{background:var(--coral);border-color:var(--coral);color:#171717;font-weight:bold}section{border-top:1px solid #686863;padding-top:16px;margin-top:24px}.row{display:flex;gap:14px;align-items:end;flex-wrap:wrap}.row>label{flex:1;min-width:120px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{border:1px solid #686863;padding:15px;min-width:0}.output{font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:110px;padding:12px;background:#1d1d1d}.accent{color:var(--coral)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}summary{cursor:pointer;text-decoration:underline}details{margin:10px 0}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}fieldset{border:0;padding:0;margin:0;min-width:0}#status{position:sticky;bottom:0;background:#171717;border-top:1px solid #777;padding:12px;white-space:pre-wrap} .small{font-size:12px}@media(max-width:720px){main{padding:16px}.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main><div class="accent">APORIA / RESEARCH</div><h1>Companion laboratory</h1><p class="muted">Compare how different companions interpret the same riddle. The original language stays untouched. This is a simulated investigation, not a live walk.</p>
+<fieldset id="controls">
+<section><h2>01 / Shared encounter</h2><label>Original riddle<textarea id="riddle">Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.</textarea></label>
+<div class="row"><label>Journey<select id="mode"><option>Creature</option><option>Mystery</option><option>Collection</option></select></label><label>Investigation stage<input id="stage" value="Appearance"></label></div>
+<label>Geography<textarea id="geography">Illustrative territory: a pedestrian square, brick buildings, a church, trees, a bench.</textarea></label>
+<label>Fictional premise<textarea id="premise">A strange creature was sighted in these streets: it stood three feet tall, had thirteen fingers, wore bronze-wire rings and watched pigeons.</textarea></label>
+<label>Previous discoveries (optional)<textarea id="memory" placeholder="Photographic descriptions or selected discoveries from earlier encounters."></textarea></label>
+<p class="muted small">The example is adapted from your previous experiment. Replace any field with your own material. Keep the same input when comparing models.</p>
+</section>
+<section><h2>02 / Companion and models</h2><div class="row"><label>Companion<select id="companion"></select></label><label>Models to compare<select id="model"></select></label></div>
+<label>Character / method (editable)<textarea id="personality"></textarea></label><p class="muted small">These are provisional character directions, not final lore. You can paste your own character description.</p>
+<div class="row"><label>Seed<input id="seed" type="number" value="63" min="0" max="4294967295"></label><label>Temperature<input id="temperature" type="number" value=".7" step=".1" min="0" max="2"></label><label>Max tokens<input id="tokens" type="number" value="90" min="1" max="300"></label><label>Repetition penalty<input id="penalty" type="number" value="1.1" min="1" max="1.5" step=".05"></label></div>
+<div class="row"><button id="preview">Preview input</button><button id="generate" class="primary">Ask companion</button></div><details id="previewDetails" hidden><summary>Shared instruction</summary><pre id="previewText"></pre></details>
+</section>
+<section><h2>03 / Hints</h2><p class="muted small">Each request adds a comparison. Score or annotate the outputs after reading them. The models are loaded sequentially.</p><div id="results"></div>
+<div class="row"><button id="save">Save to Mac</button><button id="download">Download JSON</button></div></section>
+</fieldset></main><div id="status" role="status">Connecting…</div>
+<script>
+const $=id=>document.getElementById(id);
+let cfg,run,busy=false,results=[];
+function node(tag,text,cls){let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function status(s){$('status').textContent=s}
+function lock(v){busy=v;$('controls').disabled=v}
+async function api(path,body){let r=await fetch('/api/'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail));return j}
+function input(){let d={run};for(const k of ['riddle','geography','mode','stage','premise','memory','companion','personality'])d[k]=$(k).value;for(const k of ['seed','temperature','tokens','penalty'])d[k]=Number($(k).value);return d}
+function record(){return {edition:'companion-lab-v1',run,current_input:input(),comparisons:results}}
+async function persist(){await api('save',record())}
+function render(){
+ let root=$('results');root.replaceChildren();
+ for(const group of results.slice().reverse()){
+  let section=node('div');let title=node('h3','Test '+group.number+' / The '+group.input.companion+' / seed '+group.input.seed);section.append(title,node('p',group.input.riddle,'muted'));
+  let grid=node('div',undefined,'grid');
+  for(const entry of group.outputs){let p=node('div',undefined,'panel');
+   p.append(node('h3',entry.model));
+   if(entry.error){p.append(node('p',entry.error,'accent'));grid.append(p);continue}
+   p.append(node('div',entry.hint||'(No text generated)','output'),node('p',entry.tokens+' tokens · '+entry.generation_seconds+' s generation · '+entry.total_seconds+' s total · '+(entry.complete?'punctuation complete':'no final punctuation'),'small muted'));
+   const details=node('details');details.append(node('summary','Exact input / raw output'),node('pre',entry.prompt),node('pre',entry.raw_generated));p.append(details);
+   const fields=[['actionable','Invites physical investigation'],['personality','Recognisable character voice'],['absurdity','Playful / unexpected'],['open','Leaves interpretation open']];
+   entry.evaluation??={};
+   for(const [key,label] of fields){let l=node('label',label);let select=node('select');for(const opt of ['Not rated','1 — weak','2','3','4','5 — strong']){let o=node('option',opt);o.value=opt;select.append(o)}select.value=entry.evaluation[key]||'Not rated';select.onchange=()=>{entry.evaluation[key]=select.value};l.append(select);p.append(l)}
+   let l=node('label','Your observations');let ta=node('textarea');ta.value=entry.notes||'';ta.oninput=()=>{entry.notes=ta.value};l.append(ta);p.append(l);grid.append(p)
+  }
+  section.append(grid);root.append(section)
+ }
+}
+$('companion').onchange=()=>{$('personality').value=cfg.companions[$('companion').value]};
+$('preview').onclick=async()=>{try{let r=await api('preview',input());$('previewDetails').hidden=false;$('previewDetails').open=true;$('previewText').textContent=r.prompt;status('Input preview ready.')}catch(e){status(e.message)}};
+$('generate').onclick=async()=>{if(busy)return;let d=input();let names=$('model').value==='both'?cfg.models:[$('model').value];if(!names.length||!names[0]){status('No installed model found.');return}lock(true);let group={number:results.length+1,input:d,outputs:[]};results.push(group);try{for(const model of names){status('Asking The '+d.companion+' via '+model+'…');try{let r=await api('hint',{...d,model});group.outputs.push(r)}catch(e){group.outputs.push({model,error:e.message})}render();await persist()}status('Comparison complete. Review, rate or add observations.')}catch(e){status(e.message)}finally{lock(false)}};
+$('save').onclick=async()=>{lock(true);try{await persist();status('Comparison saved on your Mac.')}catch(e){status(e.message)}finally{lock(false)}};
+$('download').onclick=()=>{let a=document.createElement('a');let url=URL.createObjectURL(new Blob([JSON.stringify(record(),null,2)],{type:'application/json'}));a.href=url;a.download='aporia-companions-'+run+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+(async()=>{lock(true);try{cfg=await api('config');run=(await api('new',{})).run;for(const c of Object.keys(cfg.companions)){let o=node('option',c);o.value=c;$('companion').append(o)}$('personality').value=cfg.companions.Twins;if(cfg.models.length>1){let o=node('option','Compare both models');o.value='both';$('model').append(o)}for(const m of cfg.models){let o=node('option',m);o.value=m;$('model').append(o)}$('generate').disabled=!cfg.models.length;status(cfg.models.length?'Ready — '+cfg.models.join(' / '):'No installed community models found. Check the shared community_models folder.')}catch(e){status(e.message)}finally{lock(false)}})();
+</script></body></html>

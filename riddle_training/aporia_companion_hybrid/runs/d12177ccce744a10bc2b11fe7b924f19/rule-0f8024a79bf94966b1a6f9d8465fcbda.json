@@ -1,0 +1,95 @@
+{
+  "model": "No model",
+  "selection": {
+    "fixed": 0,
+    "interpreted": "covered in dust",
+    "rule": 2,
+    "fixed_evidence": "buried",
+    "interpreted_evidence": "dust is below",
+    "reverse": false,
+    "feature_fixed": "buried",
+    "feature_interpreted": "covered in dust",
+    "feature_a": "buried",
+    "feature_b": "covered in dust",
+    "operation": "Overlooked detail",
+    "hint": "Look for a small detail that seems buried within something covered in dust, as a clue to the creature's appearance."
+  },
+  "hint": "Look for a small detail that seems buried within something covered in dust, as a clue to the creature's appearance.",
+  "generation_seconds": 0,
+  "id": "0f8024a79bf94966b1a6f9d8465fcbda",
+  "step": "rule",
+  "input": {
+    "run": "d12177ccce744a10bc2b11fe7b924f19",
+    "companion": "Bird",
+    "personality": "Notice perspectives, shapes, positions, relationships and overlooked details. Speak as an observant, playful bird.",
+    "riddle": "Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "premise": "",
+    "memory": "",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Perspective",
+        "Look for something that appears {a} from one safe viewpoint and {b} from another, as a clue to {goal}."
+      ],
+      [
+        "Position",
+        "Observe something {a} in relation to something {b}; consider {goal}."
+      ],
+      [
+        "Overlooked detail",
+        "Look for a small detail that seems {a} within something {b}, as a clue to {goal}."
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1,
+    "selection": {
+      "fixed": 0,
+      "interpreted": "covered in dust",
+      "rule": 2,
+      "fixed_evidence": "buried",
+      "interpreted_evidence": "dust is below",
+      "reverse": false
+    },
+    "selection_origin": "manual or edited",
+    "extraction_id": null
+  }
+}

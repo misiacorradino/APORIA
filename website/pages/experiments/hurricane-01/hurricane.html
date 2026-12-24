@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>a walk — hurricane</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        @font-face {
+            font-family: "Andale Mono";
+            src: url("/static/fonts/Andale%20Mono.ttf") format("truetype");
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #9F6198;
+            color: white;
+            font-family: "Andale Mono", monospace;
+        }
+
+        main {
+            max-width: 1050px;
+            padding: 45px 24px;
+            margin: auto;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        h1 {
+            font-size: clamp(44px, 8vw, 95px);
+            font-weight: normal;
+            letter-spacing: -0.07em;
+            margin: 30px 0 10px;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: normal;
+        }
+
+        p {
+            line-height: 1.65;
+        }
+
+        .small {
+            font-size: 12px;
+            opacity: 0.85;
+        }
+
+        .panel {
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 25px 0;
+        }
+
+        .coordinate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .coordinate-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        input,
+        textarea {
+            background: white;
+            color: #242424;
+            border: 0;
+            border-radius: 4px;
+            padding: 12px;
+            width: 100%;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        button {
+            background: white;
+            color: #65315f;
+            border: none;
+            border-radius: 4px;
+            padding: 13px 20px;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        #map {
+            height: 390px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        #route-section[hidden],
+        #writing-section[hidden] {
+            display: none;
+        }
+
+        #streets {
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        #instructions {
+            white-space: pre-wrap;
+            font-size: 17px;
+            line-height: 2.1;
+            max-width: 750px;
+        }
+
+        @media (max-width: 700px) {
+            .coordinate-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .experiment-nav a {
+            display: inline-block;
+            padding: 12px 18px;
+            border: 1px solid white;
+            border-radius: 4px;
+            color: white;
+            background: transparent;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+    </style>
+
+    <link rel="stylesheet" href="/static/navigation.css">
+    <script src="/static/navigation.js" defer></script>
+</head>
+
+<body>
+    <main>
+
+        <nav id="navigation" class="experiment-nav" aria-label="Experiments"></nav>
+
+        <p class="small">
+            EXPERIMENT A / MACHINE-GUIDED WALK
+        </p>
+
+        <h1>Hurricane</h1>
+
+        <p>
+            Disruption as a condition of communication.
+            The machine knows a mapped route and attempts
+            to translate it into poetic instructions.
+        </p>
+
+        <section class="panel">
+
+            <h2>01 / Establish the walk</h2>
+
+            <p class="small">
+                Enter two geographical points in Eindhoven.
+                Use decimal coordinates with dots.
+            </p>
+
+            <div class="coordinate-grid">
+
+                <div>
+                    <h3>Starting point</h3>
+
+                    <div class="coordinate-pair">
+                        <div>
+                            <label>Latitude</label>
+                            <input id="start-lat" type="number" step="any" placeholder="51.xxxxx">
+                        </div>
+
+                        <div>
+                            <label>Longitude</label>
+                            <input id="start-lon" type="number" step="any" placeholder="5.xxxxx">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Ending point</h3>
+
+                    <div class="coordinate-pair">
+                        <div>
+                            <label>Latitude</label>
+                            <input id="end-lat" type="number" step="any" placeholder="51.xxxxx">
+                        </div>
+
+                        <div>
+                            <label>Longitude</label>
+                            <input id="end-lon" type="number" step="any" placeholder="5.xxxxx">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button id="make-route">
+                Create pedestrian route
+            </button>
+
+            <p id="route-status" class="small"></p>
+
+        </section>
+
+        <section id="route-section" hidden>
+
+            <h2>02 / The geographical route</h2>
+
+            <div id="map"></div>
+
+            <p id="route-info"></p>
+
+            <details>
+                <summary>Show mapped street sequence</summary>
+                <div id="streets"></div>
+            </details>
+
+            <p class="small">
+                This is a route computed from OpenStreetMap.
+                It is not a guarantee of current accessibility.
+            </p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>03 / Define the Hurricane</h2>
+
+            <p class="small">
+                This is an experimental writing rule.
+                Change it to investigate different forms
+                of disruption.
+            </p>
+
+            <label for="hurricane-rule">
+                Hurricane characteristics
+            </label>
+
+            <textarea
+                id="hurricane-rule">Disrupt the continuity of the instructions through fragmented sentences, interruptions and uncertainty. Use poetic language to influence what the participant notices. Keep the actual pedestrian route unchanged.</textarea>
+
+            <label for="observation" style="margin-top:20px">
+                Environmental interruption (optional)
+            </label>
+
+            <textarea id="observation"
+                placeholder="Describe an actual observation, such as a sudden change in wind, noise or rain. Leave empty if none was recorded."></textarea>
+
+            <p class="small">
+                If no observation is entered, Hurricane
+                operates only as a linguistic constraint,
+                not as a measured environmental force.
+            </p>
+
+            <button id="generate" disabled>
+                Generate Hurricane instructions
+            </button>
+
+            <p id="generation-status" class="small"></p>
+
+        </section>
+
+        <section id="writing-section" class="panel" hidden>
+
+            <h2>04 / The machine speaks</h2>
+
+            <div id="instructions"></div>
+
+            <p class="small">
+                Experimental poetic instructions.
+                Check the mapped route and real
+                surroundings before acting.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        let routeData = null;
+        let map = null;
+        let routeLine = null;
+        let startMarker = null;
+        let endMarker = null;
+
+        function readCoordinate(id) {
+            const field = $(id);
+
+            if (!field.value.trim()) {
+                throw new Error(
+                    "Please fill in all four coordinates."
+                );
+            }
+
+            const value = Number(field.value);
+
+            if (!Number.isFinite(value)) {
+                throw new Error(
+                    "Coordinates must be numbers."
+                );
+            }
+
+            return value;
+        }
+
+
+        async function sendJSON(url, payload) {
+            const response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const text = await response.text();
+
+            let data;
+
+            try {
+                data = JSON.parse(text);
+            } catch (error) {
+                throw new Error(
+                    "Server returned HTTP " + response.status +
+                    " instead of JSON. Response: " +
+                    text.slice(0, 250)
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    "HTTP " + response.status + ": " +
+                    (data.detail || "Request failed.")
+                );
+            }
+
+            return data;
+        }
+
+
+        $("make-route").addEventListener(
+            "click", async () => {
+
+                const button = $("make-route");
+                button.disabled = true;
+
+                $("generate").disabled = true;
+                $("route-status").textContent =
+                    "Reading the mapped walking network...";
+
+                $("writing-section").hidden = true;
+
+                try {
+                    const start = {
+                        lat: readCoordinate("start-lat"),
+                        lon: readCoordinate("start-lon")
+                    };
+
+                    const end = {
+                        lat: readCoordinate("end-lat"),
+                        lon: readCoordinate("end-lon")
+                    };
+
+                    routeData = await sendJSON(
+                        "/api/hurricane/route",
+                        { start, end }
+                    );
+
+                    $("route-section").hidden = false;
+
+                    if (!map) {
+                        map = L.map("map").setView(
+                            [51.4416, 5.4697], 13
+                        );
+
+                        L.tileLayer(
+                            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                            {
+                                maxZoom: 19,
+                                attribution:
+                                    "&copy; OpenStreetMap contributors"
+                            }
+                        ).addTo(map);
+                    }
+
+                    if (routeLine) routeLine.remove();
+                    if (startMarker) startMarker.remove();
+                    if (endMarker) endMarker.remove();
+
+                    routeLine = L.polyline(
+                        routeData.coordinates,
+                        {
+                            color: "#b94f42",
+                            weight: 5
+                        }
+                    ).addTo(map);
+
+                    startMarker = L.marker(
+                        routeData.mapped_start
+                    ).addTo(map).bindPopup(
+                        "Mapped starting point"
+                    );
+
+                    endMarker = L.marker(
+                        routeData.mapped_end
+                    ).addTo(map).bindPopup(
+                        "Mapped ending point"
+                    );
+
+                    map.invalidateSize();
+                    map.fitBounds(
+                        routeLine.getBounds(),
+                        { padding: [30, 30] }
+                    );
+
+                    $("route-info").textContent =
+                        "Mapped walking distance: " +
+                        routeData.distance_m + " m";
+
+                    const streetBox = $("streets");
+                    streetBox.replaceChildren();
+
+                    routeData.sections.forEach(section => {
+                        const row = document.createElement("p");
+
+                        row.textContent =
+                            section.name + " — " +
+                            section.distance_m + " m";
+
+                        streetBox.appendChild(row);
+                    });
+
+                    $("route-status").textContent =
+                        "Pedestrian route created.";
+
+                    $("generate").disabled = false;
+
+                } catch (error) {
+                    routeData = null;
+                    $("route-section").hidden = true;
+
+                    $("route-status").textContent =
+                        "Error: " + error.message;
+
+                } finally {
+                    button.disabled = false;
+                }
+            });
+
+        $("generate").addEventListener(
+            "click", async () => {
+
+                if (!routeData) return;
+
+                const button = $("generate");
+                button.disabled = true;
+
+                $("generation-status").textContent =
+                    "Qwen is composing the instructions...";
+
+                try {
+                    const result = await sendJSON(
+                        "/api/hurricane/instructions",
+                        {
+                            route_id: routeData.route_id,
+                            rule: $("hurricane-rule").value,
+                            observation: $("observation").value
+                        }
+                    );
+
+                    $("writing-section").hidden = false;
+
+                    $("instructions").textContent =
+                        result.instructions;
+
+                    $("generation-status").textContent =
+                        "Instructions generated. " +
+                        result.token_ids.length +
+                        " token IDs recorded.";
+
+                    $("writing-section").scrollIntoView({
+                        behavior: "smooth"
+                    });
+
+                } catch (error) {
+                    $("generation-status").textContent =
+                        "Error: " + error.message;
+
+                } finally {
+                    button.disabled = false;
+                }
+            });
+    </script>
+    <script src="/static/storage.js"></script>
+</body>
+
+</html>

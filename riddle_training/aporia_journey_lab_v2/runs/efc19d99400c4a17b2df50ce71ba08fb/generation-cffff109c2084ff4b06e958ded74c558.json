@@ -1,0 +1,35 @@
+{
+  "mode": "mystery",
+  "stage": 1,
+  "prompt": "Geography: Illustrative territory 2: a residential street, iron fencing, a small garden, paving stones.\n\nInitial premise:\n“Dear investigator, over many centuries, a church was built on the edge of the forest, ruled by the forest in whose depths dwelled strange creatures and hidden offerings. The creatures appeared from the ground and disappeared into the ground. The church stands nearby. Remember the last order: do not leave the forest.\n\nEvidence of an unexplained event:\npieces of leather on which strange creatures are etched, discovered by the edge of the forest, burned and covered with earth.\n\nThen an inscription appears in front of the church, saying:\n'The first animals who passed through the forest. The forest invites you to make a change, to contribute to the creation of harmony. Remember you are in the forest. Leave it only for the animals. Let us seek the forest’s secrets, let us do the work for which the forest was founded. Remember you are in the forest, we are with you in the forest.'\n\nThe church bells begin to ring infront of the church, heathen, especially solemnly, as if to protect the entrance to the forest, attracting its dwellers.\nPhotographic interpretation: an inscription in stone next to a long road\n\nA witness to the mystery. Riddle:",
+  "generated": "tell them what you saw about the animals, and they would tell you more than you know, perhaps more than you could imagine.\n\nAnd two guards to my side, one of whom explains it to you.",
+  "raw_generated": "tell them what you saw about the animals, and they would tell you more than you know, perhaps more than you could imagine.\n\nAnd two guards to my side, one of whom explains it to you.",
+  "closure": "natural",
+  "generated_tokens": 42,
+  "generation_seconds": 1.73,
+  "load_seconds": 0.0,
+  "model": "lab_20261212-222810-758fb4",
+  "base": "Xylolabs/Qwen3-4B-Base-MLX-4bit",
+  "seed": 63,
+  "temperature": 0.9,
+  "tokens": 120,
+  "closure_allowance": 100,
+  "penalty": 1.0,
+  "memory": "full",
+  "geography": "Illustrative territory 2: a residential street, iron fencing, a small garden, paving stones.",
+  "initial": "",
+  "history": [
+    {
+      "generated": "pieces of leather on which strange creatures are etched, discovered by the edge of the forest, burned and covered with earth.\n\nThen an inscription appears in front of the church, saying:\n'The first animals who passed through the forest. The forest invites you to make a change, to contribute to the creation of harmony. Remember you are in the forest. Leave it only for the animals. Let us seek the forest’s secrets, let us do the work for which the forest was founded. Remember you are in the forest, we are with you in the forest.'\n\nThe church bells begin to ring infront of the church, heathen, especially solemnly, as if to protect the entrance to the forest, attracting its dwellers.",
+      "response": "an inscription in stone next to a long road",
+      "notes": "",
+      "prompt": "Geography: Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.\n\nInitial premise:\n“Dear investigator, over many centuries, a church was built on the edge of the forest, ruled by the forest in whose depths dwelled strange creatures and hidden offerings. The creatures appeared from the ground and disappeared into the ground. The church stands nearby. Remember the last order: do not leave the forest.\n\nThe first evidence of this mystery:",
+      "geography": "Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.",
+      "photo": null
+    }
+  ],
+  "trigger": "A witness to the mystery. Riddle:",
+  "premise": "“Dear investigator, over many centuries, a church was built on the edge of the forest, ruled by the forest in whose depths dwelled strange creatures and hidden offerings. The creatures appeared from the ground and disappeared into the ground. The church stands nearby. Remember the last order: do not leave the forest.",
+  "base_seed": 63,
+  "premise_attempt": 0
+}

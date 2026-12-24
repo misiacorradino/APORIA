@@ -1,0 +1,23 @@
+{
+  "mode": "mystery",
+  "stage": 0,
+  "prompt": "Geography: Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.\n\nInitial photograph: Modern apartment building with glass balconies. \"Opening Soon\" sign on glass door. Red brick building in background. Red flowers in hanging basket. Reddish-brown ground. Green plants in foreground. Overcast sky.\n\nThere is a mystery to be solved. A clue:",
+  "generated": "Look for a street sign, for instance.",
+  "raw_generated": "Look for a street sign, for instance.",
+  "closure": "natural",
+  "generated_tokens": 10,
+  "generation_seconds": 0.78,
+  "load_seconds": 0.0,
+  "model": "lab_20261212-222810-758fb4",
+  "base": "Xylolabs/Qwen3-4B-Base-MLX-4bit",
+  "seed": 42,
+  "temperature": 0.9,
+  "tokens": 120,
+  "closure_allowance": 100,
+  "penalty": 1.0,
+  "memory": "full",
+  "geography": "Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.",
+  "initial": "Modern apartment building with glass balconies. \"Opening Soon\" sign on glass door. Red brick building in background. Red flowers in hanging basket. Reddish-brown ground. Green plants in foreground. Overcast sky.",
+  "history": [],
+  "trigger": "There is a mystery to be solved. A clue: "
+}

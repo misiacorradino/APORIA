@@ -1,0 +1,95 @@
+{
+  "model": "ArityFlow RolePlay",
+  "source": "ArityFlow/ArityFlow-Qwen3-4B-Instruct-2507-RolePlay",
+  "revision": "4cc6dfb1c59603ce2f21435f8431b6602e613054",
+  "companion": "Twins",
+  "settings": {
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1
+  },
+  "content_prompt": "Select two different observable characteristics and ONE investigative operation that best relate to the exact riddle and goal. Choose only the numbered options. Do not write a hint, assume a real object exists, or invent an incident. Return only a JSON object with integer fields a, b, rule and a short exact quote from the riddle in the string field evidence. Example format: {\"a\":0,\"b\":1,\"rule\":0,\"evidence\":\"exact words from riddle\"}\n\nCompanion: Twins\nCharacter: Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.\nInvestigation goal: the creature's appearance\nRiddle: Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.\nGeography: A pedestrian square, brick buildings, a church, trees, a bench.\n\nCharacteristics (indices):\n0: buried\n1: elevated\n2: light\n3: dark\n4: rough\n5: smooth\n6: still\n7: moving\n8: old\n9: new\n10: natural\n11: artificial\n12: solid\n13: transparent\n14: round\n15: angular\n16: large\n17: small\n18: hidden\n19: visible\n20: empty\n21: full\n22: dusty\n23: shiny\n24: human-like\n25: animal-like\n26: broken\n27: whole\n28: low\n29: high\n30: repeated\n31: singular\n\nOperations (indices):\n0: Duality — Look for something that appears both {a} and {b}; let it suggest {goal}.\n1: Contrast — Find something {a} beside something {b} that could suggest {goal}.\n2: Resemblance — Look for a resemblance to a face in something {a} or {b}, as a clue to {goal}.",
+  "prompt": "<|im_start|>user\nSelect two different observable characteristics and ONE investigative operation that best relate to the exact riddle and goal. Choose only the numbered options. Do not write a hint, assume a real object exists, or invent an incident. Return only a JSON object with integer fields a, b, rule and a short exact quote from the riddle in the string field evidence. Example format: {\"a\":0,\"b\":1,\"rule\":0,\"evidence\":\"exact words from riddle\"}\n\nCompanion: Twins\nCharacter: Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.\nInvestigation goal: the creature's appearance\nRiddle: Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.\nGeography: A pedestrian square, brick buildings, a church, trees, a bench.\n\nCharacteristics (indices):\n0: buried\n1: elevated\n2: light\n3: dark\n4: rough\n5: smooth\n6: still\n7: moving\n8: old\n9: new\n10: natural\n11: artificial\n12: solid\n13: transparent\n14: round\n15: angular\n16: large\n17: small\n18: hidden\n19: visible\n20: empty\n21: full\n22: dusty\n23: shiny\n24: human-like\n25: animal-like\n26: broken\n27: whole\n28: low\n29: high\n30: repeated\n31: singular\n\nOperations (indices):\n0: Duality — Look for something that appears both {a} and {b}; let it suggest {goal}.\n1: Contrast — Find something {a} beside something {b} that could suggest {goal}.\n2: Resemblance — Look for a resemblance to a face in something {a} or {b}, as a clue to {goal}.<|im_end|>\n<|im_start|>assistant\n",
+  "raw_generated": "{\"a\":0,\"b\":1,\"rule\":0,\"evidence\":\"Ashes are above me and dust is below\"}",
+  "hint": "{\"a\":0,\"b\":1,\"rule\":0,\"evidence\":\"Ashes are above me and dust is below\"}",
+  "tokens": 27,
+  "complete": false,
+  "generation_seconds": 1.82,
+  "load_seconds": 0.96,
+  "total_seconds": 2.78,
+  "selection": {
+    "a": 0,
+    "b": 1,
+    "rule": 0,
+    "evidence": "Ashes are above me and dust is below",
+    "feature_a": "buried",
+    "feature_b": "elevated",
+    "operation": "Duality",
+    "hint": "Look for something that appears both buried and elevated; let it suggest the creature's appearance."
+  },
+  "id": "cd823cb6c9c9415e86977887fef7fbbc",
+  "step": "extraction",
+  "input": {
+    "run": "7a45739c04974483a839990009725020",
+    "companion": "Twins",
+    "personality": "Look for duality, contrast, pairs, resemblance and unexpected associations. Speak as two curious companions with a shared voice.",
+    "riddle": "Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Duality",
+        "Look for something that appears both {a} and {b}; let it suggest {goal}."
+      ],
+      [
+        "Contrast",
+        "Find something {a} beside something {b} that could suggest {goal}."
+      ],
+      [
+        "Resemblance",
+        "Look for a resemblance to a face in something {a} or {b}, as a clue to {goal}."
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "run": "ecd816836d5f48afb8baf5a9709aa42d",
+  "stage": 0,
+  "settings": {
+    "model": "lab_20261212-222810-758fb4",
+    "seed": 42,
+    "temperature": 0.9,
+    "tokens": 120,
+    "closure": 100,
+    "penalty": 1,
+    "memory": "full"
+  },
+  "initial": "Modern apartment building with glass balconies. \"Opening Soon\" sign on glass door. Red brick building in background. Hanging red flowers on pole. Reddish-brown ground. Green plants in foreground. Overcast sky.",
+  "initial_photo": {
+    "model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "prompt": "Describe the visible objects, materials, colours, distinctive details and spatial relationships. Use short phrases. Maximum 50 words. Do not repeat information or interpret its meaning.",
+    "formatted_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Describe the visible objects, materials, colours, distinctive details and spatial relationships. Use short phrases. Maximum 50 words. Do not repeat information or interpret its meaning.<|im_end|>\n<|im_start|>assistant\n",
+    "caption": "Modern apartment building with glass balconies. \"Opening Soon\" sign on glass door. Red brick building in background. Hanging red flowers on pole. Reddish-brown ground. Green plants in foreground. Overcast sky.",
+    "visual_temperature": 0.1,
+    "visual_max_tokens": 256,
+    "load_seconds": 3.14,
+    "generation_seconds": 2.9,
+    "seconds": 6.06,
+    "processed_image": "photo.jpg",
+    "photo_id": "3bcf89608931474eb6e918e28eff2e83"
+  },
+  "territories": [],
+  "rounds": [],
+  "stage_geography": "Illustrative territory 1: a pedestrian square, brick buildings, a church, trees, a bench.",
+  "history": {
+    "creature": [],
+    "mystery": [],
+    "collection": []
+  },
+  "draft": {
+    "creature": {
+      "result": null,
+      "trigger": "Traces of an unknown creature. Riddle:",
+      "response": "",
+      "notes": ""
+    },
+    "mystery": {
+      "result": null,
+      "trigger": "Something impossible happened here. A clue:",
+      "response": "",
+      "notes": ""
+    },
+    "collection": {
+      "result": null,
+      "trigger": "An impossible collection. First object:",
+      "response": "",
+      "notes": ""
+    }
+  },
+  "attempts": []
+}

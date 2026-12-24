@@ -1,0 +1,42 @@
+[
+  {
+    "title": "The Hunting of the Snark — Lewis Carroll",
+    "year": "1876",
+    "category": "Absurd quests",
+    "url": "https://www.gutenberg.org/ebooks/13",
+    "sha256": "30d6d0a4fa246393ba85df5fa4fb3d0358bdf3f4784a8d0ebb96547275bc4f74",
+    "candidates": 16
+  },
+  {
+    "title": "Scouting for Boys — Robert Baden-Powell",
+    "year": "1908",
+    "category": "Observation",
+    "url": "https://www.gutenberg.org/ebooks/65993",
+    "sha256": "a6b6093d4ec9d89591ce5095a9051b0120ebcd18b0506962990110f15e08185d",
+    "candidates": 147
+  },
+  {
+    "title": "Woodland Tales — Ernest Thompson Seton",
+    "year": "1921",
+    "category": "Natural clues",
+    "url": "https://www.gutenberg.org/ebooks/23667",
+    "sha256": "501c73753de24953321625e33dd29c06d0bc875563e23a6240eb70535f5bb69d",
+    "candidates": 128
+  },
+  {
+    "title": "School, Church, and Home Games — George O. Draper",
+    "year": "1921",
+    "category": "Discovery games",
+    "url": "https://www.gutenberg.org/ebooks/16599",
+    "sha256": "648a28250894e6dbbd5b03382079e76650fe2f6c757cd8c23c91f4a8bad65c0c",
+    "candidates": 27
+  },
+  {
+    "title": "Edinburgh: Picturesque Notes — Robert Louis Stevenson",
+    "year": "1878",
+    "category": "Urban literature",
+    "url": "https://www.gutenberg.org/ebooks/382",
+    "sha256": "f5bed9ed078a56eecc29731d6d65db0c4a7f8bd7bcf7333810f12ed68bf3b78c",
+    "candidates": 26
+  }
+]

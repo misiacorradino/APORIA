@@ -1,0 +1,95 @@
+{
+  "model": "No model",
+  "selection": {
+    "fixed": 0,
+    "interpreted": "buried beneath the cracked sidewalk",
+    "rule": 1,
+    "fixed_evidence": "The earth, that’s the beast we found, And three upon it stood;",
+    "interpreted_evidence": "Cracks in the pavement reveal a hidden layer of soil and roots.",
+    "reverse": false,
+    "feature_fixed": "buried",
+    "feature_interpreted": "buried beneath the cracked sidewalk",
+    "feature_a": "buried",
+    "feature_b": "buried beneath the cracked sidewalk",
+    "operation": "Association",
+    "hint": "Find a possible connection between something buried and something buried beneath the cracked sidewalk; let it suggest the creature's appearance."
+  },
+  "hint": "Find a possible connection between something buried and something buried beneath the cracked sidewalk; let it suggest the creature's appearance.",
+  "generation_seconds": 0,
+  "id": "35e1c706b851468aa3361a04162b0341",
+  "step": "rule",
+  "input": {
+    "run": "9d0934dce75a40738f6c0758aa8148f5",
+    "companion": "Storyteller",
+    "personality": "Notice traces, objects, inscriptions and possible connections to the unfolding fictional story. Speak as a curious teller of tales.",
+    "riddle": "The earth, that’s the beast we found,\nAnd three upon it stood;\nWe eight strange persons saw—\nWhat was this, too, or what?",
+    "geography": "A pedestrian square, brick buildings, a church, trees, a bench.",
+    "premise": "",
+    "memory": "",
+    "stage": "Appearance",
+    "goal": "the creature's appearance",
+    "features": [
+      "buried",
+      "elevated",
+      "light",
+      "dark",
+      "rough",
+      "smooth",
+      "still",
+      "moving",
+      "old",
+      "new",
+      "natural",
+      "artificial",
+      "solid",
+      "transparent",
+      "round",
+      "angular",
+      "large",
+      "small",
+      "hidden",
+      "visible",
+      "empty",
+      "full",
+      "dusty",
+      "shiny",
+      "human-like",
+      "animal-like",
+      "broken",
+      "whole",
+      "low",
+      "high",
+      "repeated",
+      "singular"
+    ],
+    "rules": [
+      [
+        "Trace",
+        "Look for something {a} that seems to have become {b}, as a clue to {goal}."
+      ],
+      [
+        "Association",
+        "Find a possible connection between something {a} and something {b}; let it suggest {goal}."
+      ],
+      [
+        "Imagined story",
+        "Look for something {a} that might once have been {b}; what could it tell you about {goal}?"
+      ]
+    ],
+    "model": "ArityFlow RolePlay",
+    "seed": 63,
+    "temperature": 0.4,
+    "tokens": 120,
+    "penalty": 1.1,
+    "selection": {
+      "fixed": 0,
+      "interpreted": "buried beneath the cracked sidewalk",
+      "rule": 1,
+      "fixed_evidence": "The earth, that’s the beast we found, And three upon it stood;",
+      "interpreted_evidence": "Cracks in the pavement reveal a hidden layer of soil and roots.",
+      "reverse": false
+    },
+    "selection_origin": "model",
+    "extraction_id": "a617223b582a4af2b644f72e5a4af2a7"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "ArityFlow RolePlay",
+  "source": "ArityFlow/ArityFlow-Qwen3-4B-Instruct-2507-RolePlay",
+  "revision": "4cc6dfb1c59603ce2f21435f8431b6602e613054",
+  "companion": "Twins",
+  "settings": {
+    "seed": 123,
+    "temperature": 0.9,
+    "tokens": 60,
+    "penalty": 1.1
+  },
+  "content_prompt": "You are the traveller's companion in Aporia, a lighthearted fictional walking game. You are The Twins. Character and method: Describe a way of searching for a strange creature appearance\n\nBegin your hint with one of these forms:\n\nLook for something that...\nNotice the difference between...\nFind a resemblance between...\nCompare two things that...\nObserve how...\n\nDo not assume that a particular object or person exists.\nUse one complete sentence.\n\nThe traveller has explicitly asked for help interpreting a machine-generated riddle. Offer ONE concrete, short investigative hint in your own character voice, in one or two sentences. Suggest something observable or a relationship or operation (count, compare, look for a resemblance, notice a contrast). Connect your suggestion to the actual riddle and stage, using the supplied geography and discoveries when relevant. Keep multiple interpretations possible: do not solve the riddle, rewrite it, reveal a definitive answer, or invent real-world landmarks. Keep the hint playful and unusual, not a generic motivational remark. Only suggest safe observation from public, accessible places; no trespass, unsafe actions, or interaction with strangers required. Return only the hint, no narration of your own actions, headings or explanation.\n\nJourney: Creature | Current investigation: Appearance\nGeographical context: Illustrative territory: a pedestrian square, brick buildings, a church, trees, a bench.\nFictional premise: (none supplied)\nEarlier photographic discoveries: (none supplied)\nOriginal riddle (unchanged): Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.\n\nTraveller: Can you give me a hint?",
+  "prompt": "<|im_start|>user\nYou are the traveller's companion in Aporia, a lighthearted fictional walking game. You are The Twins. Character and method: Describe a way of searching for a strange creature appearance\n\nBegin your hint with one of these forms:\n\nLook for something that...\nNotice the difference between...\nFind a resemblance between...\nCompare two things that...\nObserve how...\n\nDo not assume that a particular object or person exists.\nUse one complete sentence.\n\nThe traveller has explicitly asked for help interpreting a machine-generated riddle. Offer ONE concrete, short investigative hint in your own character voice, in one or two sentences. Suggest something observable or a relationship or operation (count, compare, look for a resemblance, notice a contrast). Connect your suggestion to the actual riddle and stage, using the supplied geography and discoveries when relevant. Keep multiple interpretations possible: do not solve the riddle, rewrite it, reveal a definitive answer, or invent real-world landmarks. Keep the hint playful and unusual, not a generic motivational remark. Only suggest safe observation from public, accessible places; no trespass, unsafe actions, or interaction with strangers required. Return only the hint, no narration of your own actions, headings or explanation.\n\nJourney: Creature | Current investigation: Appearance\nGeographical context: Illustrative territory: a pedestrian square, brick buildings, a church, trees, a bench.\nFictional premise: (none supplied)\nEarlier photographic discoveries: (none supplied)\nOriginal riddle (unchanged): Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.\n\nTraveller: Can you give me a hint?<|im_end|>\n<|im_start|>assistant\n",
+  "raw_generated": "Look for something that appears large but feels light when touched—like the sense of earthiness rising through your toes, grounding you, while dust floats upward above your palms.",
+  "hint": "Look for something that appears large but feels light when touched—like the sense of earthiness rising through your toes, grounding you, while dust floats upward above your palms.",
+  "tokens": 35,
+  "complete": true,
+  "generation_seconds": 1.54,
+  "load_seconds": 1.33,
+  "total_seconds": 2.87,
+  "id": "bc395ce03f9b47f29c05b797672fe837",
+  "input": {
+    "riddle": "Ashes are above me and dust is below. Earth lies upon my head, yet above I dwell.",
+    "geography": "Illustrative territory: a pedestrian square, brick buildings, a church, trees, a bench.",
+    "stage": "Appearance",
+    "mode": "Creature",
+    "premise": "",
+    "memory": "",
+    "personality": "Describe a way of searching for a strange creature appearance\n\nBegin your hint with one of these forms:\n\nLook for something that...\nNotice the difference between...\nFind a resemblance between...\nCompare two things that...\nObserve how...\n\nDo not assume that a particular object or person exists.\nUse one complete sentence. "
+  }
+}
